@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GC Portal">
+<link id="pwaManifest" rel="manifest">
+<link id="appleIcon" rel="apple-touch-icon">
 <title>GC-HUB-26 — Project Portal</title>
 <style>
   :root {
@@ -252,14 +259,85 @@
     font-size: 12px; font-weight: 600; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   }
 
-  @media (max-width: 768px) {
-    .doc-header { flex-direction: column; }
+  /* Mobile App Card View (Screen Only <= 768px) */
+  @media screen and (max-width: 768px) {
+    body { font-size: 14px; }
+    .topbar { position: relative; top: auto; padding: 10px 12px; gap: 8px; }
+    .topbar-left, .topbar-right { width: 100%; justify-content: space-between; }
+    .nav-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .nav-tab { padding: 7px 4px; font-size: 12px; text-align: center; }
+    .topbar-right .btn { flex: 1; padding: 7px 6px; font-size: 11.5px; }
+    .export-bar { position: static; top: auto; padding: 10px 12px; }
+    .export-checks { gap: 8px 12px; }
+    .container { padding: 0 10px; margin-top: 12px; }
+    .card { padding: 14px; border-radius: 10px; }
+    .doc-header { flex-direction: column; gap: 12px; }
     .meta-grid { width: 100%; min-width: 0; grid-template-columns: 1fr; }
     .mom-grid { grid-template-columns: 1fr; }
     .kelvin-tabs { grid-template-columns: 1fr; }
+    .k-img-frame { aspect-ratio: 16 / 10; }
+
+    /* Transform cramped multi-column table into clean mobile app cards */
+    .table-wrap { overflow-x: visible; }
+    table.spec-table, table.spec-table tbody, table.spec-table tr, table.spec-table td {
+      display: block; width: 100% !important;
+    }
+    table.spec-table thead { display: none; }
+    table.spec-table tr.empty-row td {
+      border: 1px dashed #CBD5E1; border-radius: 10px; background: #FAFAFA;
+    }
+    table.spec-table tr.item-card-row {
+      position: relative;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    table.spec-table td {
+      border: none; padding: 0; margin-bottom: 10px; text-align: left !important;
+    }
+    table.spec-table td:last-child { margin-bottom: 0; }
+    table.spec-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #64748B;
+      margin-bottom: 4px;
+    }
+    /* Card Top Header: Row Number + Horizontal Action Buttons */
+    table.spec-table td.mob-no-cell {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #1E293B; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px; width: auto !important; margin-bottom: 10px;
+    }
+    table.spec-table td.mob-no-cell::before { content: "#"; margin-right: 1px; }
+    table.spec-table td.action-col {
+      position: absolute; top: 10px; right: 10px; width: auto !important; margin: 0;
+    }
+    .row-actions { flex-direction: row; gap: 6px; }
+    .row-act-btn { width: 30px; height: 30px; font-size: 14px; border-radius: 7px; }
+
+    /* Two-column inline cells on mobile for compact fields */
+    table.spec-table td.mob-half {
+      display: inline-block; width: 48.5% !important; vertical-align: top;
+    }
+    table.spec-table td.mob-half-left { margin-right: 3%; }
+    table.spec-table td.mob-third {
+      display: inline-block; width: 31.5% !important; vertical-align: top;
+    }
+    table.spec-table td.mob-third-gap { margin-right: 2.75%; }
+
+    .cell-input, .cell-select, .cell-textarea { font-size: 14px; padding: 8px 9px; border-radius: 7px; }
+    .preset-select { font-size: 13px; margin-bottom: 6px; }
+    .thumb-box, .thumb-box.symbol, .thumb-box.large { height: 78px; border-radius: 8px; }
   }
 
-  /* Strict A4 Portrait Print Lock */
+  /* Strict A4 Portrait Print Lock (Overrides mobile card layout cleanly) */
   @page { size: A4 portrait; margin: 10mm 11mm; }
   @media print {
     * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
@@ -275,9 +353,12 @@
     .thumb-box { border: 1px solid #E5E7EB !important; background: #fff !important; height: 22mm !important; }
     .thumb-box.large { height: 26mm !important; }
     .thumb-box.symbol { height: 14mm !important; }
+    table.spec-table { display: table !important; width: 100% !important; table-layout: fixed !important; }
+    table.spec-table thead { display: table-header-group !important; }
+    table.spec-table tbody { display: table-row-group !important; }
+    table.spec-table tr { display: table-row !important; page-break-inside: avoid; break-inside: avoid; }
+    table.spec-table td { display: table-cell !important; padding: 5px 4px !important; border: 1px solid #E5E7EB !important; }
     table.spec-table th { font-size: 8pt; padding: 5px 4px; }
-    table.spec-table td { padding: 5px 4px; }
-    table.spec-table tr { page-break-inside: avoid; break-inside: avoid; }
     .listing-section.print-hidden { display: none !important; }
     .pdf-footer { display: block !important; page-break-inside: avoid; }
     .print-k-badge {
@@ -334,6 +415,7 @@
       </div>
     </div>
     <div class="topbar-right">
+      <button class="btn btn-sm" id="installAppBtn" style="display:none; background:#15803D; color:#fff; border-color:#15803D;" onclick="promptInstallApp()">📲 Install App</button>
       <button class="btn btn-sm" onclick="openCatalogueModal()">📚 Master Catalogue</button>
       <button class="btn btn-sm btn-gold" id="saveRevBtn" onclick="saveListingRevision()">💾 Save Revision</button>
       <button class="btn btn-sm" onclick="refreshFromServer()">🔄 Sync</button>
@@ -986,7 +1068,7 @@ function buildSectionHTML(sec) {
     ROOM_OPTIONS.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
 
   const tbody = rows.length === 0
-    ? `<tr><td colspan="10" style="text-align:center; padding:18px; color:var(--muted);">空白清单 — 点击下方 <strong>+ Add Row</strong> 或 <strong>Pick from Catalogue</strong> 添加项目</td></tr>`
+    ? `<tr class="empty-row"><td colspan="10" style="text-align:center; padding:18px; color:var(--muted);">空白清单 — 点击下方 <strong>+ Add Row</strong> 或 <strong>Pick from Catalogue</strong> 添加项目</td></tr>`
     : rows.map((r, i) => buildRowHTML(sec, r, i, cfg, presetOpts, roomOpts)).join("");
 
   return `
@@ -1073,90 +1155,90 @@ function buildRowHTML(sec, r, i, cfg, presetOpts, roomOpts) {
       "TBC": "background:#F1F5F9;color:#475569;"
     }[r.kelvin || "4000K"] || "";
 
-    return `<tr>
-      <td class="cell-center"><strong>${i + 1}</strong></td>
-      <td>${itemCell}</td>
-      <td class="cell-center">${symbolCell}</td>
-      <td class="cell-center">${imageCell}</td>
-      <td class="cell-center">
+    return `<tr class="item-card-row">
+      <td class="cell-center mob-no-cell"><strong>${i + 1}</strong></td>
+      <td data-label="Item / Description">${itemCell}</td>
+      <td class="cell-center mob-half mob-half-left" data-label="Symbol">${symbolCell}</td>
+      <td class="cell-center mob-half" data-label="Product Photo">${imageCell}</td>
+      <td class="cell-center mob-third mob-third-gap" data-label="Watt">
         <select class="cell-select screen-input" onchange="updateCell('lighting',${i},'watt',this.value)">${wattOpts}</select>
         <div class="print-only" id="pr-lighting-${i}-watt">${escapeHtml(r.watt || "")}</div>
       </td>
-      <td class="cell-center">
+      <td class="cell-center mob-third mob-third-gap" data-label="Color Temp">
         <select class="cell-select screen-input ${kClass}" onchange="updateCell('lighting',${i},'kelvin',this.value)">${kelvOpts}</select>
         <div class="print-only"><span class="print-k-badge" style="${kPrintStyle}">${escapeHtml(r.kelvin || "")}</span></div>
       </td>
-      <td class="cell-center">${qtyCell}</td>
-      <td>${locCell}</td>
-      <td>${remarkCell}</td>
+      <td class="cell-center mob-third" data-label="Qty">${qtyCell}</td>
+      <td data-label="Location / Area">${locCell}</td>
+      <td data-label="Spec / Remark">${remarkCell}</td>
       <td class="action-col">${actCell}</td>
     </tr>`;
   }
 
   if (sec === "fan") {
     const sizeOpts = cfg.sizes.map(s => `<option value="${escapeHtml(s)}" ${r.size === s ? "selected" : ""}>${escapeHtml(s)}</option>`).join("");
-    return `<tr>
-      <td class="cell-center"><strong>${i + 1}</strong></td>
-      <td>${itemCell}</td>
-      <td class="cell-center">${symbolCell}</td>
-      <td class="cell-center">${imageCell}</td>
-      <td class="cell-center">
+    return `<tr class="item-card-row">
+      <td class="cell-center mob-no-cell"><strong>${i + 1}</strong></td>
+      <td data-label="Item / Description">${itemCell}</td>
+      <td class="cell-center mob-half mob-half-left" data-label="Symbol">${symbolCell}</td>
+      <td class="cell-center mob-half" data-label="Product Photo">${imageCell}</td>
+      <td class="cell-center mob-half mob-half-left" data-label="Size">
         <select class="cell-select screen-input" onchange="updateCell('fan',${i},'size',this.value)">${sizeOpts}</select>
         <div class="print-only" id="pr-fan-${i}-size">${escapeHtml(r.size || "")}</div>
       </td>
-      <td class="cell-center">${qtyCell}</td>
-      <td>${locCell}</td>
-      <td>${remarkCell}</td>
+      <td class="cell-center mob-half" data-label="Qty">${qtyCell}</td>
+      <td data-label="Location / Area">${locCell}</td>
+      <td data-label="Spec / Remark">${remarkCell}</td>
       <td class="action-col">${actCell}</td>
     </tr>`;
   }
 
   if (sec === "aircond") {
     const typeOpts = cfg.types.map(t => `<option value="${t}" ${r.type === t ? "selected" : ""}>${t}</option>`).join("");
-    return `<tr>
-      <td class="cell-center"><strong>${i + 1}</strong></td>
-      <td>${itemCell}</td>
-      <td>
+    return `<tr class="item-card-row">
+      <td class="cell-center mob-no-cell"><strong>${i + 1}</strong></td>
+      <td data-label="Item / Capacity">${itemCell}</td>
+      <td data-label="Type">
         <select class="cell-select screen-input" onchange="updateCell('aircond',${i},'type',this.value)">${typeOpts}</select>
         <div class="print-only" id="pr-aircond-${i}-type">${escapeHtml(r.type || "")}</div>
       </td>
-      <td class="cell-center">${symbolCell}</td>
-      <td class="cell-center">${qtyCell}</td>
-      <td>${locCell}</td>
-      <td>${remarkCell}</td>
+      <td class="cell-center mob-half mob-half-left" data-label="Symbol">${symbolCell}</td>
+      <td class="cell-center mob-half" data-label="Qty">${qtyCell}</td>
+      <td data-label="Location / Area">${locCell}</td>
+      <td data-label="Remark">${remarkCell}</td>
       <td class="action-col">${actCell}</td>
     </tr>`;
   }
 
   if (sec === "electric") {
-    return `<tr>
-      <td class="cell-center"><strong>${i + 1}</strong></td>
-      <td>${itemCell}</td>
-      <td class="cell-center">${imageCell}</td>
-      <td>
+    return `<tr class="item-card-row">
+      <td class="cell-center mob-no-cell"><strong>${i + 1}</strong></td>
+      <td data-label="Item / Description &amp; Link">${itemCell}</td>
+      <td class="cell-center mob-half mob-half-left" data-label="Product Photo">${imageCell}</td>
+      <td class="mob-half" data-label="Qty">${qtyCell}</td>
+      <td data-label="Power / Spec">
         <textarea class="cell-textarea screen-input" placeholder="e.g. 13A / 20A Switch" oninput="updateCell('electric',${i},'spec',this.value)">${escapeHtml(r.spec || "")}</textarea>
         <div class="print-only" id="pr-electric-${i}-spec">${escapeHtml(r.spec || "")}</div>
       </td>
-      <td class="cell-center">${qtyCell}</td>
-      <td>${locCell}</td>
-      <td>${remarkCell}</td>
+      <td data-label="Location / Area">${locCell}</td>
+      <td data-label="Remark">${remarkCell}</td>
       <td class="action-col">${actCell}</td>
     </tr>`;
   }
 
   // Sanitary
   const finOpts = cfg.finishes.map(f => `<option value="${f}" ${r.finishing === f ? "selected" : ""}>${f}</option>`).join("");
-  return `<tr>
-    <td class="cell-center"><strong>${i + 1}</strong></td>
-    <td>${itemCell}</td>
-    <td class="cell-center">${imageCell}</td>
-    <td>
+  return `<tr class="item-card-row">
+    <td class="cell-center mob-no-cell"><strong>${i + 1}</strong></td>
+    <td data-label="Item / Description &amp; Link">${itemCell}</td>
+    <td class="cell-center mob-half mob-half-left" data-label="Product Photo">${imageCell}</td>
+    <td class="mob-half" data-label="Qty">${qtyCell}</td>
+    <td data-label="Finishing / Color">
       <select class="cell-select screen-input" onchange="updateCell('sanitary',${i},'finishing',this.value)">${finOpts}</select>
       <div class="print-only" id="pr-sanitary-${i}-finishing">${escapeHtml(r.finishing || "")}</div>
     </td>
-    <td class="cell-center">${qtyCell}</td>
-    <td>${locCell}</td>
-    <td>${remarkCell}</td>
+    <td data-label="Location / Area">${locCell}</td>
+    <td data-label="Remark">${remarkCell}</td>
     <td class="action-col">${actCell}</td>
   </tr>`;
 }
@@ -1499,6 +1581,48 @@ function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+// ==================== PWA APP MODE (FULLSCREEN + CLOUD SYNC) ====================
+let deferredInstallPrompt = null;
+(function setupPWA() {
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0F172A"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#F59E0B" font-family="Arial,sans-serif" font-weight="bold" font-size="220">GC</text></svg>`;
+    const iconDataUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+    const appleEl = document.getElementById("appleIcon");
+    if (appleEl) appleEl.href = iconDataUrl;
+
+    const manifestObj = {
+      name: "Glassic Conzept Portal",
+      short_name: "GC Portal",
+      start_url: window.location.href,
+      display: "standalone",
+      background_color: "#0F172A",
+      theme_color: "#0F172A",
+      icons: [{ src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+    };
+    const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestEl = document.getElementById("pwaManifest");
+    if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+  } catch (e) {}
+})();
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById("installAppBtn");
+  if (btn) btn.style.display = "inline-flex";
+});
+
+async function promptInstallApp() {
+  if (!deferredInstallPrompt) {
+    alert("请点击浏览器右上角菜单（⋮ 或分享按钮）→ 选择「添加到主屏幕 / Install App」，即可像原生 App 一样全屏打开并实时云端同步！");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById("installAppBtn").style.display = "none";
 }
 </script>
 </body>
