@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GC-HUB-26 — Project Portal</title>
+<style>
+  :root {
+    --bg: #F6F5F1;
+    --card: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --accent: #1E293B;
+    --gold: #B45309;
+    --danger: #B91C1C;
+    --success: #15803D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  button, input, select, textarea { font-family: inherit; font-size: 13px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease; white-space: nowrap;
+  }
+  .btn:hover { background: #F3F4F6; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #0F172A; }
+  .btn-gold { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .btn-gold:hover { background: #92400E; }
+  .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+  .btn-success:hover { background: #166534; }
+  .btn-danger { color: var(--danger); border-color: #FECACA; background: #FEF2F2; }
+  .btn-danger:hover { background: #FEE2E2; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 6px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Login Overlay */
+  #loginScreen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  }
+  .login-card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 14px;
+    padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .login-brand { text-align: center; margin-bottom: 22px; }
+  .login-brand h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; color: var(--accent); }
+  .login-brand p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid #D1D5DB; border-radius: 8px;
+    outline: none; background: #fff;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .error-box {
+    background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA;
+    padding: 9px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 14px; display: none;
+  }
+  .api-toggle { font-size: 11px; color: var(--muted); cursor: pointer; text-decoration: underline; margin-top: 8px; display: inline-block; }
+
+  /* App Shell */
+  #appShell { display: none; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: #0F172A; color: #fff; padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-pill { font-weight: 700; font-size: 14px; letter-spacing: 0.4px; margin-right: 6px; }
+  .role-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600;
+    background: rgba(255,255,255,0.15); color: #F8FAFC;
+  }
+  .role-badge.admin { background: #B45309; }
+  .nav-tabs { display: flex; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 3px; gap: 3px; }
+  .nav-tab {
+    border: none; background: transparent; color: #CBD5E1; padding: 6px 12px;
+    border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px;
+  }
+  .nav-tab.active { background: #fff; color: #0F172A; }
+
+  /* Export Control Bar */
+  .export-bar {
+    position: sticky; top: 52px; z-index: 30;
+    background: #FFFFFF; border-bottom: 1px solid var(--line);
+    padding: 9px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .export-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; }
+  .export-checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 500; }
+
+  /* Container */
+  .container { max-width: 1200px; margin: 18px auto 60px; padding: 0 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+
+  /* Company Header */
+  .doc-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;
+    border-bottom: 2px solid var(--accent); padding-bottom: 14px; margin-bottom: 16px;
+  }
+  .company-block { display: flex; align-items: center; gap: 14px; }
+  .logo-box {
+    width: 72px; height: 72px; border-radius: 8px; border: 1px dashed #CBD5E1;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background: #FAFAFA; cursor: pointer; flex-shrink: 0; font-size: 10px; color: var(--muted); text-align: center;
+  }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+  .company-info h2 { margin: 0 0 3px; font-size: 17px; color: var(--accent); }
+  .company-info p { margin: 0; font-size: 11px; color: var(--muted); max-width: 360px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(2, minmax(150px, 1fr)); gap: 8px 14px; min-width: 340px; }
+  .meta-item label { display: block; font-size: 10px; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+  .meta-item input, .meta-item select {
+    width: 100%; padding: 5px 8px; border: 1px solid #D1D5DB; border-radius: 6px; font-size: 12px; font-weight: 600;
+  }
+
+  /* Color Temp Reference Panel (Option B — Web Only) */
+  .kelvin-panel { background: #FAF9F6; border: 1px solid #E7E5E4; }
+  .kelvin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .k-tab {
+    padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--line);
+    background: #fff; cursor: pointer; text-align: left; transition: all 0.15s;
+  }
+  .k-tab.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(180,83,9,0.12); }
+  .k-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .k-img-frame {
+    width: 100%; aspect-ratio: 16 / 7; max-height: 320px; border-radius: 10px;
+    background: #1C1917; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    position: relative; color: #D6D3D1; text-align: center;
+  }
+  .k-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .k-badge-overlay {
+    position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.78);
+    color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600;
+  }
+  .k-disclaimer { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  /* Listing Section Tables */
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); margin-bottom: 12px;
+  }
+  .sec-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--accent); }
+  .sec-num { font-size: 12px; color: var(--gold); font-weight: 800; }
+  .sec-count { font-size: 11px; background: #F1F5F9; color: #334155; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  table.spec-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.spec-table th {
+    background: #F8FAFC; color: #334155; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.3px; padding: 8px 6px; border: 1px solid var(--line); text-align: left;
+  }
+  table.spec-table td {
+    padding: 7px 6px; border: 1px solid var(--line); vertical-align: top; word-wrap: break-word;
+  }
+  .cell-center { text-align: center !important; }
+  .cell-input, .cell-select, .cell-textarea {
+    width: 100%; padding: 5px 6px; border: 1px solid #E2E8F0; border-radius: 5px;
+    background: #fff; font-size: 12px;
+  }
+  .cell-textarea { resize: vertical; min-height: 44px; line-height: 1.35; }
+  .preset-select { margin-bottom: 4px; background: #F8FAFC; color: #475569; font-size: 11px; }
+  .url-input { margin-top: 4px; font-size: 11px; color: #2563EB; }
+
+  /* Upload Thumbnails */
+  .thumb-box {
+    width: 100%; height: 84px; border: 1px dashed #CBD5E1; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    cursor: pointer; background: #FAFAFA; font-size: 10px; color: var(--muted); text-align: center;
+  }
+  .thumb-box.large { height: 100px; }
+  .thumb-box.symbol { height: 56px; }
+  .thumb-box img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Kelvin Tag Colors */
+  .k-select-3000K { background: #FEF3C7 !important; color: #92400E !important; font-weight: 700; border-color: #F59E0B !important; }
+  .k-select-4000K { background: #F5F5F4 !important; color: #44403C !important; font-weight: 700; border-color: #A8A29E !important; }
+  .k-select-6000K { background: #E0F2FE !important; color: #075985 !important; font-weight: 700; border-color: #38BDF8 !important; }
+  .k-select-3-Tone { background: #F3E8FF !important; color: #6B21A8 !important; font-weight: 700; border-color: #C084FC !important; }
+
+  /* Row Action Buttons */
+  .row-actions { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .row-act-btn {
+    width: 24px; height: 24px; border-radius: 5px; border: 1px solid var(--line);
+    background: #fff; cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center;
+  }
+  .row-act-btn:hover { background: #F1F5F9; }
+  .row-act-btn.del:hover { background: #FEE2E2; color: var(--danger); border-color: #FECACA; }
+  .add-row-bar {
+    width: 100%; margin-top: 10px; padding: 9px; border: 1.5px dashed #CBD5E1;
+    border-radius: 8px; background: #FAFAFA; color: #334155; font-weight: 600; cursor: pointer;
+  }
+  .add-row-bar:hover { background: #F1F5F9; border-color: var(--accent); }
+
+  /* MOM & History Cards */
+  .mom-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .mom-card {
+    border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: #fff;
+  }
+  .mom-card-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .lock-pill { font-size: 11px; background: #FEF2F2; color: #991B1B; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+  .vo-pill { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+  .vo-none { background: #F1F5F9; color: #475569; }
+  .vo-potential { background: #FEF3C7; color: #92400E; }
+  .vo-confirmed { background: #FEE2E2; color: #991B1B; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 80;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    background: #fff; width: 100%; max-width: 820px; max-height: 86vh;
+    border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; }
+  .cat-item-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--line); border-radius: 9px; padding: 10px; margin-bottom: 8px;
+  }
+  .cat-thumb { width: 52px; height: 52px; border-radius: 6px; border: 1px solid var(--line); object-fit: contain; flex-shrink: 0; background: #FAFAFA; }
+
+  /* Print-only mirror text */
+  .print-only { display: none; white-space: pre-wrap; word-break: break-word; }
+  .pdf-footer {
+    margin-top: 22px; padding-top: 12px; border-top: 1px solid #CBD5E1;
+    font-size: 11px; color: #475569; display: none;
+  }
+  .sig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+  .sig-line { border-top: 1px solid #334155; padding-top: 5px; font-weight: 600; }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100;
+    background: #0F172A; color: #fff; padding: 10px 16px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  @media (max-width: 768px) {
+    .doc-header { flex-direction: column; }
+    .meta-grid { width: 100%; min-width: 0; grid-template-columns: 1fr; }
+    .mom-grid { grid-template-columns: 1fr; }
+    .kelvin-tabs { grid-template-columns: 1fr; }
+  }
+
+  /* Strict A4 Portrait Print Lock */
+  @page { size: A4 portrait; margin: 10mm 11mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; font-size: 10pt; }
+    .no-print, .topbar, .export-bar, .kelvin-panel, .add-row-bar, .action-col, .preset-select, .room-quick-add, .modal-backdrop, #toast {
+      display: none !important;
+    }
+    .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin-bottom: 14px !important; }
+    .logo-box { border: none !important; background: transparent !important; width: 58px; height: 58px; }
+    .screen-input { display: none !important; }
+    .print-only { display: block !important; font-size: 9pt; line-height: 1.35; }
+    .thumb-box { border: 1px solid #E5E7EB !important; background: #fff !important; height: 22mm !important; }
+    .thumb-box.large { height: 26mm !important; }
+    .thumb-box.symbol { height: 14mm !important; }
+    table.spec-table th { font-size: 8pt; padding: 5px 4px; }
+    table.spec-table td { padding: 5px 4px; }
+    table.spec-table tr { page-break-inside: avoid; break-inside: avoid; }
+    .listing-section.print-hidden { display: none !important; }
+    .pdf-footer { display: block !important; page-break-inside: avoid; }
+    .print-k-badge {
+      display: inline-block; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 8.5pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <h1>GLASSIC CONZEPT</h1>
+      <p>Internal Listing &amp; MOM System (Malaysia)</p>
+    </div>
+    <div id="loginError" class="error-box"></div>
+
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="Enter Username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter password" autocomplete="current-password">
+    </div>
+
+    <div id="apiConfigBox" class="field" style="display:none;">
+      <label>Google Apps Script Web App URL</label>
+      <input type="url" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; padding:10px;" id="loginBtn" onclick="handleLogin()">
+      Sign In 登录系统
+    </button>
+    <div style="text-align:center;">
+      <span class="api-toggle" onclick="toggleApiConfig()">⚙️ Configure Backend API URL</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="appShell">
+  <!-- Top Bar -->
+  <div class="topbar no-print">
+    <div class="topbar-left">
+      <span class="brand-pill">GLASSIC CONZEPT</span>
+      <span id="userBadge" class="role-badge"></span>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="listing" onclick="switchTab('listing')">5 大 Listing</button>
+        <button class="nav-tab" data-tab="mom" onclick="switchTab('mom')">文字 MOM (锁死)</button>
+        <button class="nav-tab" data-tab="history" onclick="switchTab('history')">Project History</button>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-sm" onclick="openCatalogueModal()">📚 Master Catalogue</button>
+      <button class="btn btn-sm btn-gold" id="saveRevBtn" onclick="saveListingRevision()">💾 Save Revision</button>
+      <button class="btn btn-sm" onclick="refreshFromServer()">🔄 Sync</button>
+      <button class="btn btn-sm btn-danger" onclick="handleLogout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Export Control Bar (Visible on Listing tab) -->
+  <div id="exportBar" class="export-bar no-print">
+    <div class="export-checks">
+      <label style="font-weight:700; color:var(--accent);">
+        <input type="checkbox" id="exportAllToggle" checked onchange="toggleExportAll(this.checked)">
+        Export All Together (全部统一导出)
+      </label>
+      <span style="color:#CBD5E1;">|</span>
+      <label><input type="checkbox" class="sec-chk" value="lighting" checked onchange="syncAllToggle()"> Lighting</label>
+      <label><input type="checkbox" class="sec-chk" value="fan" checked onchange="syncAllToggle()"> Fan</label>
+      <label><input type="checkbox" class="sec-chk" value="aircond" checked onchange="syncAllToggle()"> Aircond</label>
+      <label><input type="checkbox" class="sec-chk" value="electric" checked onchange="syncAllToggle()"> Electric Appliance</label>
+      <label><input type="checkbox" class="sec-chk" value="sanitary" checked onchange="syncAllToggle()"> Sanitary</label>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-sm" onclick="resetBlankWorkspace()">🧹 New Blank Sheet</button>
+      <button class="btn btn-sm btn-primary" onclick="exportSelectedPDF()">🖨️ Export Selected A4 PDF</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Company Header (Shared for Listing & Print) -->
+    <div id="docHeaderCard" class="card">
+      <div class="doc-header">
+        <div class="company-block">
+          <div class="logo-box" id="logoBox" onclick="triggerLogoUpload()" title="Click to upload Company Logo">
+            <span>Upload<br>Logo</span>
+          </div>
+          <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoFile(event)">
+          <div class="company-info">
+            <h2>Glassic Conzept Sdn Bhd</h2>
+            <p>No. 5-2, Jalan 1C/149, Off Jalan Sg Besi, Taman Castlefield, 57100 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur.</p>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <label>Project Name</label>
+            <div id="projectInputContainer"></div>
+            <div class="print-only" id="printProjectName" style="font-weight:700;"></div>
+          </div>
+          <div class="meta-item">
+            <label>Document Date</label>
+            <input type="date" id="docDate" class="screen-input" onchange="syncHeaderPrint()">
+            <div class="print-only" id="printDocDate"></div>
+          </div>
+          <div class="meta-item">
+            <label>Prepared By</label>
+            <input type="text" id="preparedBy" class="screen-input" readonly>
+            <div class="print-only" id="printPreparedBy"></div>
+          </div>
+          <div class="meta-item">
+            <label>Version / Ref</label>
+            <input type="text" id="docVersion" class="screen-input" value="Draft" readonly>
+            <div class="print-only" id="printDocVersion"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: LISTING WORKSPACE -->
+      <div id="tab-listing">
+        <!-- Option B: 3000K / 4000K / 6000K Reference (Strictly Web Only — Hidden in Print) -->
+        <div class="card kelvin-panel no-print" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:12px; letter-spacing:0.4px; color:var(--accent);">LIGHTING COLOR TEMPERATURE GUIDE (仅供网页端给屋主拍案对比 · 绝不印入 PDF)</strong>
+          </div>
+          <div class="kelvin-tabs">
+            <button class="k-tab" id="ktab-3000K" onclick="selectKelvinDemo('3000K')">
+              <div><span class="k-dot" style="background:#F59E0B;"></span><strong>3000K · Warm White</strong></div>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">暖黄光 · 温馨放松（卧室、客厅氛围、花园）</div>
+            </button>
+            <button class="k-tab active" id="ktab-4000K" onclick="selectKelvinDemo('4000K')">
+              <div><span class="k-dot" style="background:#D6D3D1;"></span><strong>4000K · Neutral White</strong></div>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">自然暖白 · 柔和清晰（公共区域、厨房、浴室）</div>
+            </button>
+            <button class="k-tab" id="ktab-6000K" onclick="selectKelvinDemo('6000K')">
+              <div><span class="k-dot" style="background:#38BDF8;"></span><strong>6000K · Daylight</strong></div>
+              <div style="font-size:11px; color:var(--muted); margin-top:2px;">正白光 · 明亮作业（储藏室、洗衣房、工作台）</div>
+            </button>
+          </div>
+          <div class="k-img-frame" id="kelvinDemoFrame">
+            <span class="k-badge-overlay" id="kelvinBadgeLabel">4000K · Neutral White</span>
+            <div id="kelvinPlaceholder" style="padding:20px; font-size:12px;">
+              尚未在后台 <code>Ref_Assets</code> 填入 4000K 示范图链接（后续由小梦处理完填入 Google Sheet 即自动显示）
+            </div>
+            <img id="kelvinDemoImg" style="display:none;" alt="Color Temp Reference">
+          </div>
+          <div class="k-disclaimer">
+            * Color reference is for visual guide only; actual lighting effect varies by wall color, ceiling height, and ambient daylight.
+          </div>
+        </div>
+
+        <!-- 5 Listing Sections Rendered Here -->
+        <div id="listingsContainer"></div>
+
+        <!-- A4 PDF Footer & Sign-Off -->
+        <div class="pdf-footer">
+          <div><strong>Notes &amp; Disclaimer:</strong> All quantities, cut-out dimensions, and point locations are subject to final site measurement. Supply responsibility (Owner / Contractor) strictly follows the confirmed BQ / Quotation.</div>
+          <div class="sig-grid">
+            <div class="sig-line">Prepared By (Glassic Conzept Sdn Bhd)</div>
+            <div class="sig-line">Confirmed &amp; Approved By (Client Sign-Off / Date)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TEXT MOM (APPEND-ONLY LOCKED) -->
+      <div id="tab-mom" style="display:none;">
+        <div class="card no-print" style="background:#FAF9F6; border-color:#E5E7EB;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <strong style="font-size:14px; color:var(--accent);">📝 New Meeting Minutes (MOM) — 提交后自动锁死，不可修改或删除</strong>
+            <span class="lock-pill">🔒 Append-Only Lock</span>
+          </div>
+          <div class="mom-grid">
+            <div class="field">
+              <label>Meeting Date</label>
+              <input type="date" id="momDate">
+            </div>
+            <div class="field">
+              <label>Attendees (出席人员)</label>
+              <input type="text" id="momAttendees" placeholder="e.g. Wei Kiat, Owner (Mr. Tan), Wireman">
+            </div>
+            <div class="field">
+              <label>Agenda / Subject (会议主题)</label>
+              <input type="text" id="momAgenda" placeholder="e.g. Site Walk & Lighting/AC Point Confirmation">
+            </div>
+            <div class="field">
+              <label>VO / Cost Impact Flag</label>
+              <select id="momVoFlag">
+                <option value="No VO Impact">No VO Impact (无额外费用)</option>
+                <option value="Potential VO">Potential VO (可能触发 VO，待报价)</option>
+                <option value="Confirmed VO">Confirmed VO (已确认追加 VO)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Discussion &amp; Decisions Made (讨论内容与最终决定)</label>
+            <textarea id="momDecisions" rows="4" placeholder="1. Confirmed all common area downlights at 4000K...&#10;2. Owner requested additional pendant light at dining..."></textarea>
+          </div>
+          <div class="field">
+            <label>Action Items &amp; PIC / Target Date (跟进事项与负责人)</label>
+            <textarea id="momActions" rows="3" placeholder="- Wireman to confirm 85mm cut-out clearance by Friday&#10;- Owner to confirm dining pendant model before installation"></textarea>
+          </div>
+          <button class="btn btn-primary" id="submitMomBtn" onclick="submitMOM()">🔒 Submit &amp; Lock MOM Record</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="margin:0; font-size:15px;">Archived MOM Records for Current Project</h3>
+          <button class="btn btn-sm btn-primary no-print" onclick="window.print()">🖨️ Print MOM A4 PDF</button>
+        </div>
+        <div id="momListContainer"></div>
+      </div>
+
+      <!-- TAB 3: PROJECT HISTORY ARCHIVE -->
+      <div id="tab-history" style="display:none;" class="no-print">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h3 style="margin:0; font-size:15px;">📁 Project History Archive (防删档历史库)</h3>
+          <div style="display:flex; gap:8px;">
+            <select id="histFilterType" class="cell-select" style="width:auto;" onchange="renderHistoryList()">
+              <option value="ALL">All Types (Listing + MOM)</option>
+              <option value="Listing">Listing Revisions Only</option>
+              <option value="MOM">MOM Records Only</option>
+            </select>
+            <input type="text" id="histSearch" class="cell-input" style="width:180px;" placeholder="Search project..." oninput="renderHistoryList()">
+          </div>
+        </div>
+        <div id="historyListContainer"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MASTER CATALOGUE MODAL ==================== -->
+<div id="catalogueModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>📚 Master Product Catalogue</strong>
+      <button class="btn btn-sm" onclick="closeCatalogueModal()">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm cat-tab-btn btn-primary" data-cat="Lighting" onclick="switchCatalogueTab('Lighting')">Lighting</button>
+          <button class="btn btn-sm cat-tab-btn" data-cat="Fan" onclick="switchCatalogueTab('Fan')">Fan</button>
+          <button class="btn btn-sm cat-tab-btn" data-cat="Aircond" onclick="switchCatalogueTab('Aircond')">Aircond</button>
+          <button class="btn btn-sm cat-tab-btn" data-cat="Electric_Appliance" onclick="switchCatalogueTab('Electric_Appliance')">Electric Appliance</button>
+          <button class="btn btn-sm cat-tab-btn" data-cat="Sanitary" onclick="switchCatalogueTab('Sanitary')">Sanitary</button>
+        </div>
+        <button class="btn btn-sm btn-gold" id="adminAddCatBtn" style="display:none;" onclick="toggleAddCatForm()">+ Add to Master Sheet (Admin)</button>
+      </div>
+
+      <!-- Admin-only Add Product Form -->
+      <div id="adminAddCatForm" style="display:none; background:#FAF9F6; border:1px solid #E5E7EB; border-radius:10px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:700; margin-bottom:8px; font-size:12px;">Add New Product to Google Sheet (<span id="addCatNameLabel"></span>)</div>
+        <div class="mom-grid">
+          <div class="field"><label>Item / Capacity Description *</label><input type="text" id="newCatDesc"></div>
+          <div class="field"><label>Default Spec (Watt / Size / Type / Power / Finishing)</label><input type="text" id="newCatSpec"></div>
+          <div class="field"><label>Image URL (Google Drive share link)</label><input type="text" id="newCatImg"></div>
+          <div class="field"><label>Symbol URL or Public Spec URL</label><input type="text" id="newCatSymOrUrl"></div>
+          <div class="field"><label>Remark</label><input type="text" id="newCatRemark"></div>
+          <div class="field"><label>Internal Supplier Note (Admin Only)</label><input type="text" id="newCatSupplier"></div>
+        </div>
+        <button class="btn btn-sm btn-success" onclick="submitNewCatalogueItem()">Save to Company Google Sheet</button>
+      </div>
+
+      <div id="catalogueItemsList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// =========================================================================
+// 1. CONFIGURATION: Paste your deployed Google Apps Script Web App URL here
+// =========================================================================
+const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwmsEMv-Rlh1dbA6zFc3AJoYjrdFsY0Z_l6U6O0yH4y7LywY2-DuXISVI2qP5WJep5h/exec"; // <-- 上线时把 Apps Script /exec 链接贴进这里，全员免填！
+
+const STORAGE_KEY_API = "glassic_api_url_v1";
+let currentUser = null;
+let sessionCreds = { username: "", password: "" };
+let masterCatalogue = { Lighting: [], Fan: [], Aircond: [], Electric_Appliance: [], Sanitary: [] };
+let refAssets = {};
+let projectHistory = [];
+let activeKelvin = "4000K";
+let activeCatTab = "Lighting";
+
+// Blank production state (5 Listings start empty)
+let listingData = {
+  lighting: [],
+  fan: [],
+  aircond: [],
+  electric: [],
+  sanitary: []
+};
+
+const ROOM_OPTIONS = [
+  "Living Hall", "Dining Hall", "Dry Kitchen", "Wet Kitchen", "Master Bedroom",
+  "Bedroom 2", "Bedroom 3", "Guest Room", "Study Room", "Master Bathroom",
+  "Common Bathroom", "Corridor", "Staircase", "Car Porch", "Balcony",
+  "Yard", "Laundry", "Store Room", "Garden / Exterior"
+];
+
+const SECTION_CONFIG = {
+  lighting: {
+    num: "01", title: "Lighting Listing", catKey: "Lighting",
+    presets: [
+      "Downlight Eyeball Antiglare", "Surface Downlight", "Track Light", "Pendant Light",
+      "Wall Light", "LED Strip / Cove Light", "Door Bell", "Landscape Light",
+      "Landscape Bollard", "Gate Lighting", "Yard Wall Light"
+    ],
+    watts: ["< 5W", "5W", "7W", "8W", "10W", "12W", "15W", "18W", "> 18W", "24W", "36W", "Custom"],
+    kelvins: ["3000K", "4000K", "6000K", "3-Tone", "TBC"]
+  },
+  fan: {
+    num: "02", title: "Fan Listing", catKey: "Fan",
+    presets: [
+      "Ceiling Fan 56\"", "Ceiling Fan 48\"", "Ceiling Fan 42\"", "Ceiling Fan 36\"",
+      "Wall Fan 16\"", "Exhaust Fan (Airegard / Houm)", "Ventilation Fan"
+    ],
+    sizes: ["6\"", "8\"", "10\"", "12\"", "16\"", "36\"", "42\"", "48\"", "52\"", "56\"", "60\"", "64\"", "Custom"]
+  },
+  aircond: {
+    num: "03", title: "Aircond Listing", catKey: "Aircond",
+    presets: ["Aircond 1.0HP", "Aircond 1.5HP", "Aircond 2.0HP", "Aircond 2.5HP", "Aircond 3.0HP"],
+    types: ["Wall Type", "Ceiling Cassette Type"]
+  },
+  electric: {
+    num: "04", title: "Electric Appliance Listing", catKey: "Electric_Appliance",
+    presets: [
+      "Hood", "Hob (Induction)", "Hob (Gas)", "Washing Machine", "Oven",
+      "Microwave", "Fridge", "Freezer", "Dishwasher", "TV", "Wine Chiller"
+    ]
+  },
+  sanitary: {
+    num: "05", title: "Sanitary Listing", catKey: "Sanitary",
+    presets: [
+      "Instant Water Heater", "Water Heater Tank", "WC", "Smart WC", "Basin",
+      "Water Faucet", "Kitchen Sink", "Water Tap", "Shower Head", "Bathtub", "Bidet"
+    ],
+    finishes: ["Chrome", "Matte Black", "Brushed Gold", "Gunmetal", "Brushed Nickel", "White Ceramic", "Stainless Steel", "TBC"]
+  }
+};
+
+// Init
+window.addEventListener("DOMContentLoaded", () => {
+  const savedApi = localStorage.getItem(STORAGE_KEY_API) || DEFAULT_API_URL;
+  document.getElementById("apiUrlInput").value = savedApi;
+  if (!savedApi) {
+    document.getElementById("apiConfigBox").style.display = "block";
+  }
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("docDate").value = today;
+  document.getElementById("momDate").value = today;
+});
+
+function getApiUrl() {
+  return (document.getElementById("apiUrlInput").value || localStorage.getItem(STORAGE_KEY_API) || DEFAULT_API_URL).trim();
+}
+
+function toggleApiConfig() {
+  const box = document.getElementById("apiConfigBox");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+async function callBackend(payload) {
+  const url = getApiUrl();
+  if (!url) throw new Error("请先填入 Google Apps Script Web App URL。");
+  // text/plain avoids CORS preflight OPTIONS in Google Apps Script
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+// ==================== AUTH ====================
+async function handleLogin() {
+  const username = document.getElementById("loginUser").value.trim();
+  const password = document.getElementById("loginPass").value.trim();
+  const errBox = document.getElementById("loginError");
+  const btn = document.getElementById("loginBtn");
+  errBox.style.display = "none";
+
+  const apiUrl = getApiUrl();
+  if (!apiUrl) {
+    errBox.textContent = "请点击下方 Configure Backend API URL，填入部署好的 Google Apps Script 网址。";
+    errBox.style.display = "block";
+    document.getElementById("apiConfigBox").style.display = "block";
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY_API, apiUrl);
+
+  btn.disabled = true;
+  btn.textContent = "Verifying...";
+  try {
+    const data = await callBackend({ action: "login", username, password });
+    currentUser = data.user;
+    sessionCreds = { username, password };
+    masterCatalogue = data.catalogue || masterCatalogue;
+    refAssets = data.refAssets || {};
+    projectHistory = data.projects || [];
+
+    initAuthenticatedUI();
+  } catch (err) {
+    errBox.textContent = err.message;
+    errBox.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sign In 登录系统";
+  }
+}
+
+function handleLogout() {
+  currentUser = null;
+  sessionCreds = { username: "", password: "" };
+  document.getElementById("loginPass").value = "";
+  document.getElementById("appShell").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+}
+
+function initAuthenticatedUI() {
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("appShell").style.display = "block";
+
+  const badge = document.getElementById("userBadge");
+  const expText = currentUser.expiryDate ? ` · Exp ${currentUser.expiryDate}` : "";
+  badge.textContent = `${currentUser.username} (${currentUser.role}${expText})`;
+  badge.className = "role-badge " + (currentUser.role === "Admin" ? "admin" : "");
+
+  document.getElementById("preparedBy").value = currentUser.username;
+  document.getElementById("adminAddCatBtn").style.display = currentUser.role === "Admin" ? "inline-flex" : "none";
+
+  // Build Project Name Input (Locked dropdown for Freelancer; Free input + datalist for Admin)
+  const container = document.getElementById("projectInputContainer");
+  if (currentUser.role !== "Admin") {
+    const opts = currentUser.assignedProjects.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+    container.innerHTML = `<select id="projectNameInput" class="screen-input" onchange="onProjectChange()">${opts}</select>`;
+  } else {
+    const existingNames = [...new Set(projectHistory.map(r => r.Project_Name).filter(Boolean))];
+    const dlOpts = existingNames.map(p => `<option value="${escapeHtml(p)}">`).join("");
+    container.innerHTML = `
+      <input type="text" id="projectNameInput" class="screen-input" list="adminProjList" placeholder="Enter or pick Project Name" oninput="onProjectChange()">
+      <datalist id="adminProjList">${dlOpts}</datalist>
+    `;
+  }
+
+  // Load Company Logo & Kelvin Reference Photos from Ref_Assets
+  if (refAssets.Company_Logo) {
+    document.getElementById("logoBox").innerHTML = `<img src="${refAssets.Company_Logo}" alt="Logo">`;
+  }
+  selectKelvinDemo("4000K");
+  syncHeaderPrint();
+  renderAllListings();
+  renderMOMList();
+  renderHistoryList();
+  showToast(`欢迎回来，${currentUser.username}`);
+}
+
+async function refreshFromServer() {
+  try {
+    showToast("正在同步公司云端资料...");
+    const data = await callBackend({ action: "refresh", ...sessionCreds });
+    masterCatalogue = data.catalogue || masterCatalogue;
+    refAssets = data.refAssets || {};
+    projectHistory = data.projects || [];
+    selectKelvinDemo(activeKelvin);
+    renderMOMList();
+    renderHistoryList();
+    showToast("同步完成 ✓");
+  } catch (err) {
+    alert("同步失败: " + err.message);
+  }
+}
+
+function getCurrentProjectName() {
+  const el = document.getElementById("projectNameInput");
+  return el ? el.value.trim() : "";
+}
+
+function onProjectChange() {
+  syncHeaderPrint();
+  renderMOMList();
+}
+
+function syncHeaderPrint() {
+  document.getElementById("printProjectName").textContent = getCurrentProjectName() || "-";
+  document.getElementById("printDocDate").textContent = document.getElementById("docDate").value || "-";
+  document.getElementById("printPreparedBy").textContent = document.getElementById("preparedBy").value || "-";
+  document.getElementById("printDocVersion").textContent = document.getElementById("docVersion").value || "Draft";
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("tab-listing").style.display = tab === "listing" ? "block" : "none";
+  document.getElementById("tab-mom").style.display = tab === "mom" ? "block" : "none";
+  document.getElementById("tab-history").style.display = tab === "history" ? "block" : "none";
+  document.getElementById("exportBar").style.display = tab === "listing" ? "flex" : "none";
+  if (tab === "mom") renderMOMList();
+  if (tab === "history") renderHistoryList();
+}
+
+// ==================== KELVIN DEMO (OPTION B) ====================
+function selectKelvinDemo(k) {
+  activeKelvin = k;
+  ["3000K", "4000K", "6000K"].forEach(id => {
+    document.getElementById("ktab-" + id).classList.toggle("active", id === k);
+  });
+  const labels = {
+    "3000K": "3000K · Warm White (暖黄光)",
+    "4000K": "4000K · Neutral White (自然暖白)",
+    "6000K": "6000K · Daylight (正白光)"
+  };
+  document.getElementById("kelvinBadgeLabel").textContent = labels[k];
+  const imgUrl = refAssets[k + "_Demo"];
+  const imgEl = document.getElementById("kelvinDemoImg");
+  const phEl = document.getElementById("kelvinPlaceholder");
+  if (imgUrl) {
+    imgEl.src = imgUrl;
+    imgEl.style.display = "block";
+    phEl.style.display = "none";
+  } else {
+    imgEl.style.display = "none";
+    phEl.style.display = "block";
+    phEl.innerHTML = `尚未在后台 <code>Ref_Assets</code> 填入 <strong>${k}_Demo</strong> 实景对比图链接（后续由小梦处理后贴入 Google Sheet 即可全员显示）`;
+  }
+}
+
+// ==================== LOGO UPLOAD ====================
+function triggerLogoUpload() { document.getElementById("logoFileInput").click(); }
+function handleLogoFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  compressImage(file, 400, (dataUrl) => {
+    document.getElementById("logoBox").innerHTML = `<img src="${dataUrl}" alt="Logo">`;
+  });
+}
+
+function compressImage(file, maxDim, callback) {
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      const isPng = file.type === "image/png";
+      callback(canvas.toDataURL(isPng ? "image/png" : "image/jpeg", 0.78));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ==================== 5 LISTINGS RENDERER ====================
+function createBlankRow(sec) {
+  if (sec === "lighting") return { item: "", symbol: "", image: "", watt: "10W", kelvin: "4000K", qty: 1, location: "", remark: "" };
+  if (sec === "fan") return { item: "", symbol: "", image: "", size: "48\"", qty: 1, location: "", remark: "" };
+  if (sec === "aircond") return { item: "", type: "Wall Type", symbol: "", qty: 1, location: "", remark: "" };
+  if (sec === "electric") return { item: "", url: "", image: "", spec: "", qty: 1, location: "", remark: "" };
+  return { item: "", url: "", image: "", finishing: "Chrome", qty: 1, location: "", remark: "" };
+}
+
+function addRow(sec, insertIdx = null) {
+  const row = createBlankRow(sec);
+  if (insertIdx === null) listingData[sec].push(row);
+  else listingData[sec].splice(insertIdx + 1, 0, row);
+  renderAllListings();
+}
+
+function duplicateRow(sec, idx) {
+  const copy = JSON.parse(JSON.stringify(listingData[sec][idx]));
+  listingData[sec].splice(idx + 1, 0, copy);
+  renderAllListings();
+}
+
+function deleteRow(sec, idx) {
+  listingData[sec].splice(idx, 1);
+  renderAllListings();
+}
+
+function updateCell(sec, idx, field, val) {
+  listingData[sec][idx][field] = val;
+  if (field === "kelvin") renderAllListings();
+  else {
+    const mirror = document.getElementById(`pr-${sec}-${idx}-${field}`);
+    if (mirror) mirror.textContent = val;
+  }
+}
+
+function applyPreset(sec, idx, val) {
+  if (!val) return;
+  listingData[sec][idx].item = val;
+  renderAllListings();
+}
+
+function appendRoom(sec, idx, room) {
+  if (!room) return;
+  const cur = (listingData[sec][idx].location || "").trim();
+  const next = cur ? `${cur}\n${room} x 1` : `${room} x 1`;
+  listingData[sec][idx].location = next;
+  renderAllListings();
+}
+
+function uploadRowImage(sec, idx, field) {
+  const inp = document.createElement("input");
+  inp.type = "file";
+  inp.accept = "image/*";
+  inp.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    compressImage(file, field === "symbol" ? 220 : 500, (dataUrl) => {
+      listingData[sec][idx][field] = dataUrl;
+      renderAllListings();
+    });
+  };
+  inp.click();
+}
+
+function renderAllListings() {
+  const container = document.getElementById("listingsContainer");
+  container.innerHTML = Object.keys(SECTION_CONFIG).map(sec => buildSectionHTML(sec)).join("");
+}
+
+function buildSectionHTML(sec) {
+  const cfg = SECTION_CONFIG[sec];
+  const rows = listingData[sec];
+  const totalQty = rows.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+
+  let thead = "";
+  if (sec === "lighting") {
+    thead = `
+      <th style="width:4%;">No.</th>
+      <th style="width:22%;">Item / Description</th>
+      <th style="width:8%;" class="cell-center">Symbol</th>
+      <th style="width:13%;" class="cell-center">Image</th>
+      <th style="width:8%;" class="cell-center">Watt</th>
+      <th style="width:9%;" class="cell-center">Color Temp</th>
+      <th style="width:6%;" class="cell-center">Qty</th>
+      <th style="width:14%;">Location / Area</th>
+      <th style="width:12%;">Spec / Remark</th>
+      <th style="width:4%;" class="action-col cell-center">Act</th>`;
+  } else if (sec === "fan") {
+    thead = `
+      <th style="width:4%;">No.</th>
+      <th style="width:24%;">Item / Description</th>
+      <th style="width:8%;" class="cell-center">Symbol</th>
+      <th style="width:14%;" class="cell-center">Image</th>
+      <th style="width:9%;" class="cell-center">Size</th>
+      <th style="width:6%;" class="cell-center">Qty</th>
+      <th style="width:16%;">Location / Area</th>
+      <th style="width:15%;">Spec / Remark</th>
+      <th style="width:4%;" class="action-col cell-center">Act</th>`;
+  } else if (sec === "aircond") {
+    thead = `
+      <th style="width:5%;">No.</th>
+      <th style="width:24%;">Item / Capacity</th>
+      <th style="width:18%;">Type</th>
+      <th style="width:10%;" class="cell-center">Symbol</th>
+      <th style="width:7%;" class="cell-center">Qty</th>
+      <th style="width:16%;">Location / Area</th>
+      <th style="width:16%;">Remark</th>
+      <th style="width:4%;" class="action-col cell-center">Act</th>`;
+  } else if (sec === "electric") {
+    thead = `
+      <th style="width:4%;">No.</th>
+      <th style="width:25%;">Item / Description &amp; Product Link</th>
+      <th style="width:18%;" class="cell-center">Image</th>
+      <th style="width:13%;">Power / Spec</th>
+      <th style="width:6%;" class="cell-center">Qty</th>
+      <th style="width:15%;">Location / Area</th>
+      <th style="width:15%;">Remark</th>
+      <th style="width:4%;" class="action-col cell-center">Act</th>`;
+  } else {
+    thead = `
+      <th style="width:4%;">No.</th>
+      <th style="width:25%;">Item / Description &amp; Product Link</th>
+      <th style="width:18%;" class="cell-center">Image</th>
+      <th style="width:13%;">Finishing / Color</th>
+      <th style="width:6%;" class="cell-center">Qty</th>
+      <th style="width:15%;">Location / Area</th>
+      <th style="width:15%;">Remark</th>
+      <th style="width:4%;" class="action-col cell-center">Act</th>`;
+  }
+
+  const presetOpts = `<option value="">Select preset / Custom...</option>` +
+    cfg.presets.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+  const roomOpts = `<option value="">+ Add Room...</option>` +
+    ROOM_OPTIONS.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+
+  const tbody = rows.length === 0
+    ? `<tr><td colspan="10" style="text-align:center; padding:18px; color:var(--muted);">空白清单 — 点击下方 <strong>+ Add Row</strong> 或 <strong>Pick from Catalogue</strong> 添加项目</td></tr>`
+    : rows.map((r, i) => buildRowHTML(sec, r, i, cfg, presetOpts, roomOpts)).join("");
+
+  return `
+    <div class="listing-section" id="section-${sec}" style="margin-bottom:24px;">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num">${cfg.num}</span>
+          <span>${cfg.title}</span>
+          <span class="sec-count">${rows.length} Items · Qty: ${totalQty}</span>
+        </div>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="openCatalogueModal('${cfg.catKey}')">Pick from Catalogue</button>
+          <button class="btn btn-sm btn-primary" onclick="exportSinglePDF('${sec}')">🖨️ Export ${cfg.title.replace(' Listing','')} PDF</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead><tr>${thead}</tr></thead>
+          <tbody>${tbody}</tbody>
+        </table>
+      </div>
+      <button class="add-row-bar no-print" onclick="addRow('${sec}')">+ Add Row (加一行) — ${cfg.title}</button>
+    </div>
+  `;
+}
+
+function buildRowHTML(sec, r, i, cfg, presetOpts, roomOpts) {
+  const itemCell = `
+    <select class="cell-select preset-select screen-input" onchange="applyPreset('${sec}',${i},this.value)">${presetOpts}</select>
+    <textarea class="cell-textarea screen-input" placeholder="Item description..." oninput="updateCell('${sec}',${i},'item',this.value)">${escapeHtml(r.item || "")}</textarea>
+    <div class="print-only" id="pr-${sec}-${i}-item" style="font-weight:600;">${escapeHtml(r.item || "")}</div>
+    ${(sec === "electric" || sec === "sanitary") ? `
+      <input type="url" class="cell-input url-input screen-input" placeholder="https://brand-spec-link..." value="${escapeHtml(r.url || "")}" oninput="updateCell('${sec}',${i},'url',this.value)">
+      <div class="print-only" id="pr-${sec}-${i}-url" style="font-size:7.5pt; color:#2563EB; margin-top:2px;">${escapeHtml(r.url || "")}</div>
+    ` : ""}
+  `;
+
+  const symbolCell = `
+    <div class="thumb-box symbol" onclick="uploadRowImage('${sec}',${i},'symbol')" title="Upload Symbol PNG/JPEG">
+      ${r.symbol ? `<img src="${r.symbol}" alt="Symbol">` : `<span class="no-print">Symbol</span>`}
+    </div>
+  `;
+
+  const imgLarge = (sec === "electric" || sec === "sanitary") ? "large" : "";
+  const imageCell = `
+    <div class="thumb-box ${imgLarge}" onclick="uploadRowImage('${sec}',${i},'image')" title="Upload Photo">
+      ${r.image ? `<img src="${r.image}" alt="Photo">` : `<span class="no-print">Upload Photo</span>`}
+    </div>
+  `;
+
+  const qtyCell = `
+    <input type="number" min="0" class="cell-input cell-center screen-input" value="${r.qty ?? 1}" oninput="updateCell('${sec}',${i},'qty',this.value)">
+    <div class="print-only cell-center" id="pr-${sec}-${i}-qty" style="font-weight:700;">${r.qty ?? 1}</div>
+  `;
+
+  const locCell = `
+    <select class="cell-select preset-select room-quick-add screen-input" onchange="appendRoom('${sec}',${i},this.value); this.value='';">${roomOpts}</select>
+    <textarea class="cell-textarea screen-input" placeholder="Area / Room..." oninput="updateCell('${sec}',${i},'location',this.value)">${escapeHtml(r.location || "")}</textarea>
+    <div class="print-only" id="pr-${sec}-${i}-location">${escapeHtml(r.location || "")}</div>
+  `;
+
+  const remarkCell = `
+    <textarea class="cell-textarea screen-input" placeholder="Spec / Remark..." oninput="updateCell('${sec}',${i},'remark',this.value)">${escapeHtml(r.remark || "")}</textarea>
+    <div class="print-only" id="pr-${sec}-${i}-remark">${escapeHtml(r.remark || "")}</div>
+  `;
+
+  const actCell = `
+    <div class="row-actions">
+      <button class="row-act-btn" title="Insert row below" onclick="addRow('${sec}',${i})">+</button>
+      <button class="row-act-btn" title="Duplicate row" onclick="duplicateRow('${sec}',${i})">⧉</button>
+      <button class="row-act-btn del" title="Delete row" onclick="deleteRow('${sec}',${i})">×</button>
+    </div>
+  `;
+
+  if (sec === "lighting") {
+    const wattOpts = cfg.watts.map(w => `<option value="${w}" ${r.watt === w ? "selected" : ""}>${w}</option>`).join("");
+    const kelvOpts = cfg.kelvins.map(k => `<option value="${k}" ${r.kelvin === k ? "selected" : ""}>${k}</option>`).join("");
+    const kClass = `k-select-${r.kelvin || "4000K"}`;
+    const kPrintStyle = {
+      "3000K": "background:#FEF3C7;color:#92400E;",
+      "4000K": "background:#F5F5F4;color:#44403C;",
+      "6000K": "background:#E0F2FE;color:#075985;",
+      "3-Tone": "background:#F3E8FF;color:#6B21A8;",
+      "TBC": "background:#F1F5F9;color:#475569;"
+    }[r.kelvin || "4000K"] || "";
+
+    return `<tr>
+      <td class="cell-center"><strong>${i + 1}</strong></td>
+      <td>${itemCell}</td>
+      <td class="cell-center">${symbolCell}</td>
+      <td class="cell-center">${imageCell}</td>
+      <td class="cell-center">
+        <select class="cell-select screen-input" onchange="updateCell('lighting',${i},'watt',this.value)">${wattOpts}</select>
+        <div class="print-only" id="pr-lighting-${i}-watt">${escapeHtml(r.watt || "")}</div>
+      </td>
+      <td class="cell-center">
+        <select class="cell-select screen-input ${kClass}" onchange="updateCell('lighting',${i},'kelvin',this.value)">${kelvOpts}</select>
+        <div class="print-only"><span class="print-k-badge" style="${kPrintStyle}">${escapeHtml(r.kelvin || "")}</span></div>
+      </td>
+      <td class="cell-center">${qtyCell}</td>
+      <td>${locCell}</td>
+      <td>${remarkCell}</td>
+      <td class="action-col">${actCell}</td>
+    </tr>`;
+  }
+
+  if (sec === "fan") {
+    const sizeOpts = cfg.sizes.map(s => `<option value="${escapeHtml(s)}" ${r.size === s ? "selected" : ""}>${escapeHtml(s)}</option>`).join("");
+    return `<tr>
+      <td class="cell-center"><strong>${i + 1}</strong></td>
+      <td>${itemCell}</td>
+      <td class="cell-center">${symbolCell}</td>
+      <td class="cell-center">${imageCell}</td>
+      <td class="cell-center">
+        <select class="cell-select screen-input" onchange="updateCell('fan',${i},'size',this.value)">${sizeOpts}</select>
+        <div class="print-only" id="pr-fan-${i}-size">${escapeHtml(r.size || "")}</div>
+      </td>
+      <td class="cell-center">${qtyCell}</td>
+      <td>${locCell}</td>
+      <td>${remarkCell}</td>
+      <td class="action-col">${actCell}</td>
+    </tr>`;
+  }
+
+  if (sec === "aircond") {
+    const typeOpts = cfg.types.map(t => `<option value="${t}" ${r.type === t ? "selected" : ""}>${t}</option>`).join("");
+    return `<tr>
+      <td class="cell-center"><strong>${i + 1}</strong></td>
+      <td>${itemCell}</td>
+      <td>
+        <select class="cell-select screen-input" onchange="updateCell('aircond',${i},'type',this.value)">${typeOpts}</select>
+        <div class="print-only" id="pr-aircond-${i}-type">${escapeHtml(r.type || "")}</div>
+      </td>
+      <td class="cell-center">${symbolCell}</td>
+      <td class="cell-center">${qtyCell}</td>
+      <td>${locCell}</td>
+      <td>${remarkCell}</td>
+      <td class="action-col">${actCell}</td>
+    </tr>`;
+  }
+
+  if (sec === "electric") {
+    return `<tr>
+      <td class="cell-center"><strong>${i + 1}</strong></td>
+      <td>${itemCell}</td>
+      <td class="cell-center">${imageCell}</td>
+      <td>
+        <textarea class="cell-textarea screen-input" placeholder="e.g. 13A / 20A Switch" oninput="updateCell('electric',${i},'spec',this.value)">${escapeHtml(r.spec || "")}</textarea>
+        <div class="print-only" id="pr-electric-${i}-spec">${escapeHtml(r.spec || "")}</div>
+      </td>
+      <td class="cell-center">${qtyCell}</td>
+      <td>${locCell}</td>
+      <td>${remarkCell}</td>
+      <td class="action-col">${actCell}</td>
+    </tr>`;
+  }
+
+  // Sanitary
+  const finOpts = cfg.finishes.map(f => `<option value="${f}" ${r.finishing === f ? "selected" : ""}>${f}</option>`).join("");
+  return `<tr>
+    <td class="cell-center"><strong>${i + 1}</strong></td>
+    <td>${itemCell}</td>
+    <td class="cell-center">${imageCell}</td>
+    <td>
+      <select class="cell-select screen-input" onchange="updateCell('sanitary',${i},'finishing',this.value)">${finOpts}</select>
+      <div class="print-only" id="pr-sanitary-${i}-finishing">${escapeHtml(r.finishing || "")}</div>
+    </td>
+    <td class="cell-center">${qtyCell}</td>
+    <td>${locCell}</td>
+    <td>${remarkCell}</td>
+    <td class="action-col">${actCell}</td>
+  </tr>`;
+}
+
+// ==================== PDF EXPORT CONTROLS ====================
+function toggleExportAll(checked) {
+  document.querySelectorAll(".sec-chk").forEach(c => c.checked = checked);
+}
+function syncAllToggle() {
+  const chks = [...document.querySelectorAll(".sec-chk")];
+  document.getElementById("exportAllToggle").checked = chks.every(c => c.checked);
+}
+function exportSinglePDF(sec) {
+  Object.keys(SECTION_CONFIG).forEach(k => {
+    document.getElementById("section-" + k).classList.toggle("print-hidden", k !== sec);
+  });
+  syncHeaderPrint();
+  window.print();
+  Object.keys(SECTION_CONFIG).forEach(k => document.getElementById("section-" + k).classList.remove("print-hidden"));
+}
+function exportSelectedPDF() {
+  const selected = [...document.querySelectorAll(".sec-chk:checked")].map(c => c.value);
+  if (selected.length === 0) return alert("请至少勾选一个 Listing 导出。");
+  Object.keys(SECTION_CONFIG).forEach(k => {
+    const empty = listingData[k].length === 0;
+    document.getElementById("section-" + k).classList.toggle("print-hidden", !selected.includes(k) || empty);
+  });
+  syncHeaderPrint();
+  window.print();
+  Object.keys(SECTION_CONFIG).forEach(k => document.getElementById("section-" + k).classList.remove("print-hidden"));
+}
+
+function resetBlankWorkspace() {
+  if (!confirm("清空当前编辑区并开始空白表单？（已保存的历史版本不会受影响）")) return;
+  listingData = { lighting: [], fan: [], aircond: [], electric: [], sanitary: [] };
+  document.getElementById("docVersion").value = "Draft";
+  syncHeaderPrint();
+  renderAllListings();
+}
+
+// ==================== SAVE LISTING REVISION ====================
+async function saveListingRevision() {
+  const projectName = getCurrentProjectName();
+  if (!projectName) return alert("请先填写或选择 Project Name。");
+
+  const payloadStr = JSON.stringify({
+    docDate: document.getElementById("docDate").value,
+    listingData
+  });
+  if (payloadStr.length > 48000) {
+    return alert("当前清单内嵌的本地上传照片过大（超过 Google Sheets 单格 50,000 字符上限）。建议把常用产品图放进公司 Google Drive 母库，用链接调用即可无上限保存！");
+  }
+
+  const btn = document.getElementById("saveRevBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+  try {
+    const res = await callBackend({
+      action: "saveListing",
+      ...sessionCreds,
+      projectName,
+      jsonData: payloadStr
+    });
+    projectHistory = res.projects || projectHistory;
+    document.getElementById("docVersion").value = res.record.Version;
+    syncHeaderPrint();
+    renderHistoryList();
+    showToast(`已保存归档：${projectName} (${res.record.Version}) ✓`);
+  } catch (err) {
+    alert("保存失败: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "💾 Save Revision";
+  }
+}
+
+// ==================== APPEND-ONLY MOM ====================
+async function submitMOM() {
+  const projectName = getCurrentProjectName();
+  if (!projectName) return alert("请先在上方填写或选择 Project Name。");
+  const agenda = document.getElementById("momAgenda").value.trim();
+  const decisions = document.getElementById("momDecisions").value.trim();
+  if (!agenda || !decisions) return alert("请填写会议主题（Agenda）和讨论决定（Decisions）。");
+
+  const momObj = {
+    meetingDate: document.getElementById("momDate").value,
+    attendees: document.getElementById("momAttendees").value.trim(),
+    agenda,
+    voFlag: document.getElementById("momVoFlag").value,
+    decisions,
+    actions: document.getElementById("momActions").value.trim()
+  };
+
+  const btn = document.getElementById("submitMomBtn");
+  btn.disabled = true;
+  btn.textContent = "Locking MOM...";
+  try {
+    const res = await callBackend({
+      action: "saveMOM",
+      ...sessionCreds,
+      projectName,
+      jsonData: JSON.stringify(momObj)
+    });
+    projectHistory = res.projects || projectHistory;
+    document.getElementById("momAgenda").value = "";
+    document.getElementById("momDecisions").value = "";
+    document.getElementById("momActions").value = "";
+    renderMOMList();
+    renderHistoryList();
+    showToast(`MOM 已锁死归档：${res.record.Version} 🔒`);
+  } catch (err) {
+    alert("提交失败: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🔒 Submit & Lock MOM Record";
+  }
+}
+
+function renderMOMList() {
+  const proj = getCurrentProjectName().toLowerCase();
+  const box = document.getElementById("momListContainer");
+  const moms = projectHistory.filter(r => r.Doc_Type === "MOM" && (!proj || (r.Project_Name || "").toLowerCase() === proj));
+
+  if (moms.length === 0) {
+    box.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">当前项目暂无已存档的 MOM 记录。</div>`;
+    return;
+  }
+
+  box.innerHTML = moms.map(m => {
+    let d = {};
+    try { d = JSON.parse(m.JSON_Data || "{}"); } catch (e) {}
+    const voCls = d.voFlag === "Confirmed VO" ? "vo-confirmed" : (d.voFlag === "Potential VO" ? "vo-potential" : "vo-none");
+    return `
+      <div class="mom-card">
+        <div class="mom-card-head">
+          <div>
+            <strong>${escapeHtml(m.Project_Name)} · ${escapeHtml(m.Version)}</strong>
+            <span style="color:var(--muted); font-size:11px; margin-left:8px;">Date: ${escapeHtml(d.meetingDate || m.Timestamp)} · By: ${escapeHtml(m.Created_By)}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="vo-pill ${voCls}">${escapeHtml(d.voFlag || "No VO Impact")}</span>
+            <span class="lock-pill">🔒 Locked</span>
+          </div>
+        </div>
+        <div style="font-size:12px; margin-bottom:6px;"><strong>Agenda:</strong> ${escapeHtml(d.agenda || "-")} &nbsp;|&nbsp; <strong>Attendees:</strong> ${escapeHtml(d.attendees || "-")}</div>
+        <div style="font-size:12px; white-space:pre-wrap; background:#F8FAFC; padding:8px 10px; border-radius:6px; margin-bottom:6px;"><strong>Decisions:</strong>\n${escapeHtml(d.decisions || d.summary || "-")}</div>
+        ${d.actions ? `<div style="font-size:12px; white-space:pre-wrap; padding:4px 2px;"><strong>Action Items:</strong>\n${escapeHtml(d.actions)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+// ==================== PROJECT HISTORY ARCHIVE ====================
+function renderHistoryList() {
+  const typeF = document.getElementById("histFilterType").value;
+  const q = (document.getElementById("histSearch").value || "").trim().toLowerCase();
+  const box = document.getElementById("historyListContainer");
+
+  const list = projectHistory.filter(r => {
+    if (typeF !== "ALL" && r.Doc_Type !== typeF) return false;
+    if (q && !(r.Project_Name || "").toLowerCase().includes(q) && !(r.Created_By || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (list.length === 0) {
+    box.innerHTML = `<div style="text-align:center; padding:24px; color:var(--muted);">没有符合条件的历史记录。</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((r, idx) => `
+    <div class="cat-item-card">
+      <div>
+        <div><strong>${escapeHtml(r.Project_Name)}</strong> — <span style="color:var(--gold); font-weight:700;">${escapeHtml(r.Version)}</span> <span class="sec-count">${escapeHtml(r.Doc_Type)}</span></div>
+        <div style="font-size:11px; color:var(--muted); margin-top:3px;">ID: ${escapeHtml(r.Record_ID)} · Created by <strong>${escapeHtml(r.Created_By)}</strong> · ${escapeHtml(r.Timestamp)} · ${escapeHtml(r.Lock_Mode)}</div>
+      </div>
+      <div>
+        ${r.Doc_Type === "Listing"
+          ? `<button class="btn btn-sm btn-primary" onclick="loadListingFromHistory('${escapeHtml(r.Record_ID)}')">📂 Load into Editor</button>`
+          : `<button class="btn btn-sm" onclick="viewMomProject('${escapeHtml(r.Project_Name)}')">👁️ View MOM</button>`}
+      </div>
+    </div>
+  `).join("");
+}
+
+function loadListingFromHistory(recordId) {
+  const rec = projectHistory.find(r => r.Record_ID === recordId);
+  if (!rec) return;
+  try {
+    const parsed = JSON.parse(rec.JSON_Data || "{}");
+    if (parsed.listingData) {
+      listingData = parsed.listingData;
+      if (parsed.docDate) document.getElementById("docDate").value = parsed.docDate;
+    }
+    const projEl = document.getElementById("projectNameInput");
+    if (projEl) projEl.value = rec.Project_Name;
+    document.getElementById("docVersion").value = rec.Version + " (Loaded)";
+    syncHeaderPrint();
+    renderAllListings();
+    switchTab("listing");
+    showToast(`已载入 ${rec.Project_Name} (${rec.Version})`);
+  } catch (e) {
+    alert("该记录数据为空或格式无法解析。");
+  }
+}
+
+function viewMomProject(projName) {
+  const projEl = document.getElementById("projectNameInput");
+  if (projEl) projEl.value = projName;
+  syncHeaderPrint();
+  switchTab("mom");
+}
+
+// ==================== MASTER CATALOGUE MODAL ====================
+function openCatalogueModal(cat = "Lighting") {
+  activeCatTab = cat;
+  document.getElementById("catalogueModal").style.display = "flex";
+  document.getElementById("adminAddCatForm").style.display = "none";
+  switchCatalogueTab(cat);
+}
+function closeCatalogueModal() { document.getElementById("catalogueModal").style.display = "none"; }
+
+function switchCatalogueTab(cat) {
+  activeCatTab = cat;
+  document.querySelectorAll(".cat-tab-btn").forEach(b => {
+    b.classList.toggle("btn-primary", b.dataset.cat === cat);
+  });
+  document.getElementById("addCatNameLabel").textContent = cat;
+  const items = masterCatalogue[cat] || [];
+  const box = document.getElementById("catalogueItemsList");
+
+  if (items.length === 0) {
+    box.innerHTML = `<div style="text-align:center; padding:20px; color:var(--muted);">母库 <strong>${cat}</strong> 暂无产品。</div>`;
+    return;
+  }
+
+  box.innerHTML = items.map((it, idx) => {
+    const desc = it.Item_Description || it.Capacity_Description || "-";
+    const sub = it.Default_Watt ? `${it.Default_Watt} · ${it.Default_Kelvin}` :
+                it.Default_Size ? `Size: ${it.Default_Size}` :
+                it.Type ? `${it.Type}` :
+                it.Power_Spec ? `${it.Power_Spec}` :
+                it.Finishing_Color ? `${it.Finishing_Color}` : "";
+    const remark = it.Spec_Remark || it.Remark || "";
+    const adminNote = (currentUser.role === "Admin" && it.Internal_Supplier_Note)
+      ? `<div style="font-size:11px; color:#991B1B; margin-top:2px;">🔒 ${escapeHtml(it.Internal_Supplier_Note)}</div>` : "";
+    return `
+      <div class="cat-item-card">
+        <div style="display:flex; gap:10px; align-items:center;">
+          ${it.Image_URL ? `<img class="cat-thumb" src="${it.Image_URL}" alt="">` : `<div class="cat-thumb" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#9CA3AF;">No Img</div>`}
+          <div>
+            <div><strong>${escapeHtml(desc)}</strong> <span style="font-size:11px; color:var(--muted);">(${escapeHtml(it.Item_Code || "")})</span></div>
+            <div style="font-size:11px; color:#475569;">${escapeHtml(sub)} ${remark ? "· " + escapeHtml(remark) : ""}</div>
+            ${adminNote}
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="pickCatalogueItem('${cat}', ${idx})">+ Add</button>
+      </div>
+    `;
+  }).join("");
+}
+
+function pickCatalogueItem(cat, idx) {
+  const it = masterCatalogue[cat][idx];
+  if (!it) return;
+  if (cat === "Lighting") {
+    listingData.lighting.push({
+      item: it.Item_Description || "", symbol: it.Symbol_URL || "", image: it.Image_URL || "",
+      watt: it.Default_Watt || "10W", kelvin: it.Default_Kelvin || "4000K", qty: 1, location: "", remark: it.Spec_Remark || ""
+    });
+  } else if (cat === "Fan") {
+    listingData.fan.push({
+      item: it.Item_Description || "", symbol: it.Symbol_URL || "", image: it.Image_URL || "",
+      size: it.Default_Size || "48\"", qty: 1, location: "", remark: it.Spec_Remark || ""
+    });
+  } else if (cat === "Aircond") {
+    listingData.aircond.push({
+      item: it.Capacity_Description || "", type: it.Type || "Wall Type", symbol: it.Symbol_URL || "",
+      qty: 1, location: "", remark: it.Remark || ""
+    });
+  } else if (cat === "Electric_Appliance") {
+    listingData.electric.push({
+      item: it.Item_Description || "", url: it.Public_Spec_URL || "", image: it.Image_URL || "",
+      spec: it.Power_Spec || "", qty: 1, location: "", remark: it.Remark || ""
+    });
+  } else if (cat === "Sanitary") {
+    listingData.sanitary.push({
+      item: it.Item_Description || "", url: it.Public_Spec_URL || "", image: it.Image_URL || "",
+      finishing: it.Finishing_Color || "Chrome", qty: 1, location: "", remark: it.Remark || ""
+    });
+  }
+  renderAllListings();
+  showToast("已加入清单 ✓");
+}
+
+function toggleAddCatForm() {
+  const f = document.getElementById("adminAddCatForm");
+  f.style.display = f.style.display === "none" ? "block" : "none";
+}
+
+async function submitNewCatalogueItem() {
+  const desc = document.getElementById("newCatDesc").value.trim();
+  if (!desc) return alert("请填写产品名称。");
+  const spec = document.getElementById("newCatSpec").value.trim();
+  const img = document.getElementById("newCatImg").value.trim();
+  const symOrUrl = document.getElementById("newCatSymOrUrl").value.trim();
+  const remark = document.getElementById("newCatRemark").value.trim();
+  const supplier = document.getElementById("newCatSupplier").value.trim();
+
+  let item = { Image_URL: img, Internal_Supplier_Note: supplier };
+  if (activeCatTab === "Lighting") {
+    Object.assign(item, { Item_Description: desc, Default_Watt: spec || "10W", Default_Kelvin: "4000K", Symbol_URL: symOrUrl, Spec_Remark: remark });
+  } else if (activeCatTab === "Fan") {
+    Object.assign(item, { Item_Description: desc, Default_Size: spec || "48\"", Symbol_URL: symOrUrl, Spec_Remark: remark });
+  } else if (activeCatTab === "Aircond") {
+    Object.assign(item, { Capacity_Description: desc, Type: spec || "Wall Type", Symbol_URL: symOrUrl, Remark: remark });
+  } else if (activeCatTab === "Electric_Appliance") {
+    Object.assign(item, { Item_Description: desc, Power_Spec: spec, Public_Spec_URL: symOrUrl, Remark: remark });
+  } else {
+    Object.assign(item, { Item_Description: desc, Finishing_Color: spec || "Chrome", Public_Spec_URL: symOrUrl, Remark: remark });
+  }
+
+  try {
+    const res = await callBackend({ action: "addCatalogueItem", ...sessionCreds, category: activeCatTab, item });
+    masterCatalogue = res.catalogue || masterCatalogue;
+    document.getElementById("newCatDesc").value = "";
+    document.getElementById("newCatSpec").value = "";
+    document.getElementById("newCatImg").value = "";
+    document.getElementById("newCatSymOrUrl").value = "";
+    document.getElementById("newCatRemark").value = "";
+    document.getElementById("newCatSupplier").value = "";
+    toggleAddCatForm();
+    switchCatalogueTab(activeCatTab);
+    showToast("新产品已写入公司 Google Sheet 母库 ✓");
+  } catch (err) {
+    alert("添加失败: " + err.message);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+</script>
+</body>
+</html>
