@@ -11,20 +11,20 @@
 <title>GC-HUB-26 — Project Portal</title>
 <style>
   :root {
-    --bg: #F8F7F4;          /* 60% 暖石白 Warm Stone White */
+    --bg: #F8F7F4;          /* Warm Stone White */
     --card: #FFFFFF;
-    --ink: #1F2937;         /* 30% 深岩炭灰 Deep Slate Charcoal */
+    --ink: #1F2937;         /* Deep Slate Charcoal */
+    --slate: #1F2937;
+    --slate-mid: #374151;
     --muted: #6B7280;
     --line: #E5E4DF;
-    --slate: #1F2937;
-    --slate-soft: #374151;
-    --brand-green: #3D5C4D; /* 10% 品牌点缀深森林绿 */
-    --brand-gold: #E5C89E;  /* 10% 品牌点缀香槟暖金 */
-    --done: #2E7D6B;        /* 完工高级青绿 */
-    --sched: #EAB308;       /* 排期暖琥珀金 */
-    --tbc-bg: #DBEAFE;      /* 待定雾霾蓝 */
-    --tbc-border: #3B82F6;
-    --late: #EF4444;        /* 逾期珊瑚红 */
+    --gold: #C8A97E;        /* Champagne Gold Accent */
+    --gold-soft: #F7F1E5;
+    --done: #334155;        /* Completed Slate */
+    --sched: #EAB308;       /* Confirmed Amber Gold */
+    --tbc-bg: #F3F4F6;      /* Time TBC Neutral Gray */
+    --tbc-border: #9CA3AF;
+    --late: #DC2626;        /* Overdue Alert Red */
     --sun-bg: #FEF2F2;
   }
 
@@ -42,7 +42,7 @@
   .login-screen {
     position: fixed;
     inset: 0;
-    background: linear-gradient(145deg, #111827 0%, #1F2937 60%, #26352E 100%);
+    background: linear-gradient(145deg, #111827 0%, #1F2937 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,7 +56,7 @@
     border-radius: 14px;
     padding: 28px 24px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    border-top: 4px solid var(--brand-green);
+    border-top: 4px solid var(--slate);
   }
   .login-brand { text-align: center; margin-bottom: 20px; }
   .gc-monogram-lg {
@@ -64,9 +64,9 @@
     height: 58px;
     margin: 0 auto 10px;
     border-radius: 12px;
-    background: var(--brand-green);
-    border: 2px solid var(--brand-gold);
-    color: var(--brand-gold);
+    background: var(--slate);
+    border: 2px solid var(--gold);
+    color: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -86,7 +86,7 @@
     font-size: 14px;
     outline: none;
   }
-  .form-group input:focus { border-color: var(--brand-green); box-shadow: 0 0 0 3px rgba(61,92,77,0.12); }
+  .form-group input:focus { border-color: var(--slate); box-shadow: 0 0 0 3px rgba(31,41,55,0.12); }
   .login-err {
     background: #FEE2E2;
     color: #991B1B;
@@ -117,11 +117,11 @@
   .btn:hover { background: #F3F4F6; }
   .btn-primary { background: var(--slate); color: #FFFFFF; border-color: var(--slate); }
   .btn-primary:hover { background: #111827; }
-  .btn-brand { background: var(--brand-green); color: var(--brand-gold); border-color: var(--brand-green); }
-  .btn-brand:hover { opacity: 0.92; }
-  .btn-gold { background: var(--brand-gold); color: #1F2937; border-color: #D4B483; font-weight: 700; }
+  .btn-gold { background: var(--gold); color: #1F2937; border-color: #B89668; font-weight: 700; }
+  .btn-gold:hover { opacity: 0.92; }
   .btn-danger { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
   .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 5px; }
+  .btn.active { background: var(--slate); color: var(--gold); border-color: var(--slate); }
 
   /* Topbar */
   .topbar {
@@ -133,7 +133,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    border-bottom: 2px solid var(--brand-gold);
+    border-bottom: 2px solid var(--gold);
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brand-pill {
@@ -148,9 +148,9 @@
     width: 28px;
     height: 28px;
     border-radius: 6px;
-    background: var(--brand-green);
-    border: 1.5px solid var(--brand-gold);
-    color: var(--brand-gold);
+    background: #111827;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -165,7 +165,7 @@
     color: #E5E7EB;
     font-weight: 700;
   }
-  .role-badge.admin { background: var(--brand-green); color: var(--brand-gold); border: 1px solid var(--brand-gold); }
+  .role-badge.admin { background: #111827; color: var(--gold); border: 1px solid var(--gold); }
 
   .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .nav-tab {
@@ -181,7 +181,7 @@
   .nav-tab.active {
     background: var(--bg);
     color: var(--ink);
-    border-color: var(--brand-gold);
+    border-color: var(--gold);
     font-weight: 800;
   }
 
@@ -237,7 +237,7 @@
   }
   .doc-brand { display: flex; align-items: center; gap: 12px; }
   .logo-box {
-    width: 68px;
+    width: 72px;
     height: 48px;
     border: 1px dashed #CBD5E1;
     border-radius: 6px;
@@ -255,7 +255,7 @@
   .doc-company h2 { font-size: 15px; font-weight: 800; color: var(--ink); }
   .doc-company p { font-size: 11px; color: var(--muted); }
   .doc-meta { text-align: right; font-size: 11px; }
-  .doc-meta .doc-type-title { font-size: 14px; font-weight: 800; color: var(--brand-green); text-transform: uppercase; }
+  .doc-meta .doc-type-title { font-size: 13.5px; font-weight: 800; color: var(--ink); text-transform: uppercase; letter-spacing: 0.4px; }
 
   /* Export Filter Bar */
   .export-strip {
@@ -275,7 +275,7 @@
 
   /* Listing Section */
   .listing-section {
-    border: 1px solid var(--line);
+    border: 1px solid #D1D5DB;
     border-radius: 8px;
     margin-bottom: 16px;
     overflow: hidden;
@@ -291,7 +291,7 @@
     align-items: center;
     gap: 8px;
   }
-  .sec-head h3 { font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+  .sec-head h3 { font-size: 12.5px; font-weight: 700; letter-spacing: 0.4px; }
   .sec-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
   table.spec-table {
@@ -308,7 +308,8 @@
     border-bottom: 1px solid #D1D5DB;
     border-right: 1px solid #E5E7EB;
     text-align: left;
-    font-size: 11px;
+    font-size: 10.5px;
+    text-transform: uppercase;
   }
   table.spec-table td {
     padding: 6px;
@@ -349,7 +350,7 @@
 
   .kelvin-3000 { background: #FEF3C7 !important; color: #92400E !important; font-weight: 700; }
   .kelvin-4000 { background: #F5F5F4 !important; color: #1C1917 !important; font-weight: 700; }
-  .kelvin-6000 { background: #E0F2FE !important; color: #075985 !important; font-weight: 700; }
+  .kelvin-6000 { background: #F3F4F6 !important; color: #111827 !important; font-weight: 700; }
   .kelvin-3tone { background: #EDE9FE !important; color: #5B21B6 !important; font-weight: 700; }
 
   .add-row-bar {
@@ -358,12 +359,12 @@
     background: #FAFAFA;
     border: none;
     border-top: 1px dashed #D1D5DB;
-    color: var(--brand-green);
+    color: var(--ink);
     font-weight: 700;
     font-size: 12px;
     cursor: pointer;
   }
-  .add-row-bar:hover { background: #F0FDF4; }
+  .add-row-bar:hover { background: #F3F4F6; }
 
   .print-only-text { display: none; white-space: pre-wrap; word-break: break-word; }
 
@@ -372,7 +373,7 @@
   @media (max-width: 900px) { .mom-grid { grid-template-columns: 1fr; } }
   .mom-log-item {
     border: 1px solid var(--line);
-    border-left: 4px solid var(--brand-green);
+    border-left: 4px solid var(--slate);
     border-radius: 7px;
     padding: 10px 12px;
     margin-bottom: 10px;
@@ -383,12 +384,13 @@
     justify-content: space-between;
     font-size: 11px;
     font-weight: 700;
-    color: var(--brand-green);
+    color: var(--ink);
     margin-bottom: 5px;
   }
   .lock-pill {
-    background: #FEF3C7;
-    color: #92400E;
+    background: #F3F4F6;
+    color: #374151;
+    border: 1px solid #D1D5DB;
     padding: 1px 6px;
     border-radius: 4px;
     font-size: 10px;
@@ -474,7 +476,7 @@
   }
   .prog-fill {
     height: 100%;
-    background: var(--done);
+    background: var(--slate);
     transition: width 0.25s;
   }
   .prog-text {
@@ -486,7 +488,7 @@
     font-size: 10px;
     font-weight: 800;
     color: #111827;
-    text-shadow: 0 0 2px rgba(255,255,255,0.8);
+    text-shadow: 0 0 2px rgba(255,255,255,0.9);
   }
 
   .day-cell {
@@ -497,7 +499,7 @@
     cursor: pointer;
     position: relative;
   }
-  .day-cell:hover { outline: 1.5px solid var(--brand-green); z-index: 1; }
+  .day-cell:hover { outline: 1.5px solid var(--slate); z-index: 1; }
   .gantt-bar-seg {
     height: 22px;
     margin: 3px 0;
@@ -511,7 +513,7 @@
   }
   .bar-done { background: var(--done); color: #FFFFFF; }
   .bar-sched { background: var(--sched); color: #1F2937; }
-  .bar-tbc { background: var(--tbc-bg); color: #1E40AF; border-top: 1.5px dashed var(--tbc-border); border-bottom: 1.5px dashed var(--tbc-border); }
+  .bar-tbc { background: var(--tbc-bg); color: #374151; border-top: 1.5px dashed var(--tbc-border); border-bottom: 1.5px dashed var(--tbc-border); }
   .bar-late { background: var(--late); color: #FFFFFF; }
   .bar-start { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
   .bar-end { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
@@ -574,14 +576,14 @@
     font-size: 12px;
   }
   .issue-entry.resolved {
-    border-left-color: var(--done);
-    background: #F0FDF4;
+    border-left-color: var(--slate);
+    background: #F3F4F6;
   }
 
   .signoff-footer { display: none; }
 
-  /* Mobile Responsive Cards for Listings */
-  @media (max-width: 768px) {
+  /* Mobile Responsive Cards ONLY ON SCREEN (max-width: 768px) */
+  @media screen and (max-width: 768px) {
     .doc-header { flex-direction: column; }
     .doc-meta { text-align: left; }
     table.spec-table thead { display: none; }
@@ -602,27 +604,132 @@
     }
   }
 
-  /* Print Styles */
+  /* ==================== LOCKED A4 PRINT ENGINE ==================== */
   @media print {
-    body { background: #FFFFFF !important; padding: 0 !important; }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-size: 10px !important;
+    }
     .no-print, .topbar, .project-bar, .export-strip, .trk-toolbar, .milestone-alert,
     .sec-actions, .add-row-bar, .cell-input, .cell-select, .cell-textarea, .col-act {
       display: none !important;
     }
-    .print-only-text { display: block !important; font-size: 10px; line-height: 1.35; }
-    .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
-    .sheet-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
-    .listing-section.hide-in-print { display: none !important; }
+    .print-only-text {
+      display: block !important;
+      font-size: 9.5px !important;
+      line-height: 1.35 !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+    }
+    .container {
+      max-width: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .sheet-card {
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .doc-header {
+      display: flex !important;
+      flex-direction: row !important;
+      justify-content: space-between !important;
+      align-items: flex-start !important;
+      border-bottom: 2px solid #1F2937 !important;
+      padding-bottom: 8px !important;
+      margin-bottom: 10px !important;
+    }
+    .logo-box {
+      border: none !important;
+      background: transparent !important;
+      width: 68px !important;
+      height: 44px !important;
+    }
+    .listing-section {
+      border: 1px solid #9CA3AF !important;
+      border-radius: 4px !important;
+      margin-bottom: 12px !important;
+      page-break-inside: auto !important;
+    }
+    .listing-section.hide-in-print {
+      display: none !important;
+    }
+    .sec-head {
+      background: #1F2937 !important;
+      color: #FFFFFF !important;
+      padding: 5px 8px !important;
+    }
+    .sec-head h3 {
+      font-size: 11px !important;
+    }
+    /* Force true multi-column table layout even when printed from mobile */
+    table.spec-table {
+      display: table !important;
+      width: 100% !important;
+      table-layout: fixed !important;
+      border-collapse: collapse !important;
+    }
+    table.spec-table thead {
+      display: table-header-group !important;
+    }
+    table.spec-table tbody {
+      display: table-row-group !important;
+    }
+    table.spec-table tr {
+      display: table-row !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    table.spec-table th, table.spec-table td {
+      display: table-cell !important;
+      border: 1px solid #CBD5E1 !important;
+      padding: 4px 5px !important;
+      vertical-align: top !important;
+      font-size: 9.5px !important;
+    }
+    table.spec-table th {
+      background: #F3F4F6 !important;
+      color: #1F2937 !important;
+      font-size: 9px !important;
+    }
+    .img-slot {
+      border: 1px solid #E5E7EB !important;
+      background: #FFFFFF !important;
+      width: 58px !important;
+      height: 58px !important;
+      font-size: 0 !important;
+    }
+    .img-slot.large {
+      width: 72px !important;
+      height: 72px !important;
+    }
+    .img-slot.symbol {
+      width: 34px !important;
+      height: 34px !important;
+    }
     .signoff-footer {
       display: flex !important;
-      justify-content: space-between;
-      margin-top: 22px;
-      padding-top: 12px;
-      border-top: 1px solid #9CA3AF;
-      font-size: 10px;
+      justify-content: space-between !important;
+      margin-top: 18px !important;
+      padding-top: 10px !important;
+      border-top: 1px solid #9CA3AF !important;
+      font-size: 9.5px !important;
+      page-break-inside: avoid !important;
     }
-    .sign-col { width: 42%; }
-    .sign-line { border-bottom: 1px solid #374151; height: 28px; margin-bottom: 4px; }
+    .sign-col { width: 42% !important; }
+    .sign-line { border-bottom: 1px solid #374151 !important; height: 26px !important; margin-bottom: 4px !important; }
     .sticky-col-1, .sticky-col-2 { position: static !important; }
     table.gantt-table { min-width: 100% !important; font-size: 8.5px !important; }
     .day-cell { width: 16px !important; min-width: 16px !important; height: 22px !important; }
@@ -651,7 +758,7 @@
       <label>Password</label>
       <input type="password" id="loginPass" placeholder="Enter Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
     </div>
-    <button class="btn btn-brand" style="width:100%; padding:11px; font-size:14px;" id="loginBtn" onclick="doLogin()">Sign In 登录系统</button>
+    <button class="btn btn-primary" style="width:100%; padding:11px; font-size:14px;" id="loginBtn" onclick="doLogin()">Sign In</button>
     <div style="margin-top:12px; text-align:center; font-size:11px; color:var(--muted);">
       Authorized Personnel &amp; Assigned Project Access Only
     </div>
@@ -668,15 +775,15 @@
       </span>
       <span class="role-badge" id="userBadge">User</span>
       <div class="nav-tabs">
-        <button class="nav-tab active" id="tabBtnListings" onclick="switchTab('listings')">1. 5 大选品 Listing</button>
-        <button class="nav-tab" id="tabBtnMom" onclick="switchTab('mom')">2. 文字 MOM (锁死)</button>
-        <button class="nav-tab" id="tabBtnTracking" onclick="switchTab('tracking')">3. Project Tracking &amp; 日历</button>
+        <button class="nav-tab active" id="tabBtnListings" onclick="switchTab('listings')">1. Specification Listings</button>
+        <button class="nav-tab" id="tabBtnMom" onclick="switchTab('mom')">2. MOM Log (Locked)</button>
+        <button class="nav-tab" id="tabBtnTracking" onclick="switchTab('tracking')">3. Project Tracking &amp; Schedule</button>
       </div>
     </div>
     <div class="topbar-right">
-      <button class="btn btn-sm" onclick="syncBootstrap()" title="Sync from Google Sheet">↻ 同步云端</button>
-      <button class="btn btn-sm" onclick="openHistoryModal()">📂 历史档案</button>
-      <button class="btn btn-sm" onclick="doLogout()">登出</button>
+      <button class="btn btn-sm" onclick="syncBootstrap()" title="Sync from Cloud">↻ Sync Cloud</button>
+      <button class="btn btn-sm" onclick="openHistoryModal()">📂 Project History</button>
+      <button class="btn btn-sm" onclick="doLogout()">Sign Out</button>
     </div>
   </div>
 
@@ -685,24 +792,24 @@
     <div class="project-bar no-print">
       <div class="proj-inputs">
         <div class="field-inline">
-          <label>Project Name (项目名称)</label>
+          <label>Project Name</label>
           <div id="projectInputWrap">
             <input type="text" id="projectNameInput" value="Alam Jaya Residence" oninput="syncProjectMeta()">
           </div>
         </div>
         <div class="field-inline">
-          <label>Report Date</label>
+          <label>Document Date</label>
           <input type="date" id="reportDateInput" onchange="syncProjectMeta()">
         </div>
         <div class="field-inline">
-          <label>Revision / Ref</label>
+          <label>Version / Ref</label>
           <input type="text" id="docVersionInput" value="Rev 01" style="width:95px;" oninput="syncProjectMeta()">
         </div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;" id="listingTopActions">
-        <button class="btn" onclick="openCatalogueModal()">📚 Master 母库</button>
-        <button class="btn btn-brand" onclick="saveCurrentListing()">💾 Save Revision 存档</button>
-        <button class="btn btn-primary" onclick="exportListingsPDF()">🖨️ 导出 A4 PDF</button>
+        <button class="btn" onclick="openCatalogueModal()">📚 Master Catalogue</button>
+        <button class="btn btn-gold" onclick="saveCurrentListing()">💾 Save Revision</button>
+        <button class="btn btn-primary" onclick="exportListingsPDF()">🖨️ Export A4 PDF</button>
       </div>
     </div>
 
@@ -710,7 +817,7 @@
     <div id="viewListings">
       <div class="export-strip no-print">
         <div class="chk-group">
-          <label style="color:var(--brand-green);"><input type="checkbox" id="chkExportAll" checked onchange="toggleAllExports(this.checked)"> 全部统一导出 (All 5 Listings)</label>
+          <label style="color:var(--ink);"><input type="checkbox" id="chkExportAll" checked onchange="toggleAllExports(this.checked)"> Export All Together (All 5 Listings)</label>
           <span>|</span>
           <label><input type="checkbox" class="sec-chk" value="Lighting" checked> Lighting</label>
           <label><input type="checkbox" class="sec-chk" value="Fan" checked> Fan</label>
@@ -718,7 +825,7 @@
           <label><input type="checkbox" class="sec-chk" value="Electric" checked> Electric Appliance</label>
           <label><input type="checkbox" class="sec-chk" value="Sanitary" checked> Sanitary</label>
         </div>
-        <div style="font-size:11px; color:var(--muted);">* 空白区块导出 PDF 时可取消勾选自动隐藏</div>
+        <div style="font-size:11px; color:var(--muted);">* Uncheck unused sections before exporting PDF</div>
       </div>
 
       <div class="sheet-card" id="listingsPrintArea">
@@ -730,7 +837,7 @@
             <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoFile(event)">
             <div class="doc-company">
               <h2>GLASSIC CONZEPT SDN BHD</h2>
-              <p>Taman Castlefield, 57100 Kuala Lumpur, Malaysia • Interior Design &amp; Build</p>
+              <p>No. 5-2, Jalan 1C/149, Off Jalan Sg Besi, Taman Castlefield, 57100 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur.</p>
             </div>
           </div>
           <div class="doc-meta">
@@ -744,152 +851,152 @@
         <!-- 1. LIGHTING -->
         <div class="listing-section" id="sec-Lighting">
           <div class="sec-head">
-            <h3>1. LIGHTING LISTING</h3>
+            <h3>01. LIGHTING LISTING</h3>
             <div class="sec-actions">
-              <button class="btn btn-sm" onclick="openCatalogueModal('Lighting')">+ 母库选品</button>
-              <button class="btn btn-sm" onclick="addListingRow('Lighting')">+ 加一行</button>
-              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Lighting')">单独导出 PDF</button>
+              <button class="btn btn-sm" onclick="openCatalogueModal('Lighting')">+ Pick from Catalogue</button>
+              <button class="btn btn-sm" onclick="addListingRow('Lighting')">+ Add Row</button>
+              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Lighting')">Export Lighting PDF</button>
             </div>
           </div>
           <table class="spec-table">
             <thead>
               <tr>
                 <th style="width:4%; text-align:center;">No.</th>
-                <th style="width:22%;">Item / Description</th>
+                <th style="width:23%;">Item / Description</th>
                 <th style="width:7%; text-align:center;">Symbol</th>
-                <th style="width:12%; text-align:center;">Product Photo</th>
-                <th style="width:9%;">Watt</th>
-                <th style="width:11%;">Color Temp</th>
-                <th style="width:6%;">Qty</th>
-                <th style="width:12%;">Location / Area</th>
-                <th style="width:11%;">Spec / Remark</th>
-                <th class="col-act" style="width:6%; text-align:center;">操作</th>
+                <th style="width:11%; text-align:center;">Image</th>
+                <th style="width:8%;">Watt</th>
+                <th style="width:10%;">Color Temp</th>
+                <th style="width:6%; text-align:center;">Qty</th>
+                <th style="width:13%;">Location / Area</th>
+                <th style="width:12%;">Spec / Remark</th>
+                <th class="col-act" style="width:6%; text-align:center;">Act</th>
               </tr>
             </thead>
             <tbody id="tbody-Lighting"></tbody>
           </table>
-          <button class="add-row-bar" onclick="addListingRow('Lighting')">+ Add Lighting Row (加一行灯具)</button>
+          <button class="add-row-bar" onclick="addListingRow('Lighting')">+ Add Lighting Row</button>
         </div>
 
         <!-- 2. FAN -->
         <div class="listing-section" id="sec-Fan">
           <div class="sec-head">
-            <h3>2. FAN &amp; VENTILATION LISTING</h3>
+            <h3>02. FAN &amp; VENTILATION LISTING</h3>
             <div class="sec-actions">
-              <button class="btn btn-sm" onclick="openCatalogueModal('Fan')">+ 母库选品</button>
-              <button class="btn btn-sm" onclick="addListingRow('Fan')">+ 加一行</button>
-              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Fan')">单独导出 PDF</button>
+              <button class="btn btn-sm" onclick="openCatalogueModal('Fan')">+ Pick from Catalogue</button>
+              <button class="btn btn-sm" onclick="addListingRow('Fan')">+ Add Row</button>
+              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Fan')">Export Fan PDF</button>
             </div>
           </div>
           <table class="spec-table">
             <thead>
               <tr>
                 <th style="width:4%; text-align:center;">No.</th>
-                <th style="width:24%;">Item / Description</th>
+                <th style="width:25%;">Item / Description</th>
                 <th style="width:7%; text-align:center;">Symbol</th>
-                <th style="width:12%; text-align:center;">Product Photo</th>
-                <th style="width:10%;">Blade Size</th>
-                <th style="width:7%;">Qty</th>
-                <th style="width:15%;">Location / Area</th>
-                <th style="width:15%;">Spec / Remark</th>
-                <th class="col-act" style="width:6%; text-align:center;">操作</th>
+                <th style="width:11%; text-align:center;">Image</th>
+                <th style="width:9%;">Size</th>
+                <th style="width:6%; text-align:center;">Qty</th>
+                <th style="width:16%;">Location / Area</th>
+                <th style="width:16%;">Spec / Remark</th>
+                <th class="col-act" style="width:6%; text-align:center;">Act</th>
               </tr>
             </thead>
             <tbody id="tbody-Fan"></tbody>
           </table>
-          <button class="add-row-bar" onclick="addListingRow('Fan')">+ Add Fan Row (加一行风扇)</button>
+          <button class="add-row-bar" onclick="addListingRow('Fan')">+ Add Fan Row</button>
         </div>
 
         <!-- 3. AIRCOND -->
         <div class="listing-section" id="sec-Aircond">
           <div class="sec-head">
-            <h3>3. AIRCOND LISTING</h3>
+            <h3>03. AIRCOND LISTING</h3>
             <div class="sec-actions">
-              <button class="btn btn-sm" onclick="openCatalogueModal('Aircond')">+ 母库选品</button>
-              <button class="btn btn-sm" onclick="addListingRow('Aircond')">+ 加一行</button>
-              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Aircond')">单独导出 PDF</button>
+              <button class="btn btn-sm" onclick="openCatalogueModal('Aircond')">+ Pick from Catalogue</button>
+              <button class="btn btn-sm" onclick="addListingRow('Aircond')">+ Add Row</button>
+              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Aircond')">Export Aircond PDF</button>
             </div>
           </div>
           <table class="spec-table">
             <thead>
               <tr>
                 <th style="width:4%; text-align:center;">No.</th>
-                <th style="width:26%;">Item / Capacity</th>
+                <th style="width:27%;">Item / Capacity</th>
                 <th style="width:16%;">Type</th>
                 <th style="width:8%; text-align:center;">Symbol</th>
-                <th style="width:7%;">Qty</th>
+                <th style="width:6%; text-align:center;">Qty</th>
                 <th style="width:17%;">Location / Area</th>
                 <th style="width:16%;">Remark</th>
-                <th class="col-act" style="width:6%; text-align:center;">操作</th>
+                <th class="col-act" style="width:6%; text-align:center;">Act</th>
               </tr>
             </thead>
             <tbody id="tbody-Aircond"></tbody>
           </table>
-          <button class="add-row-bar" onclick="addListingRow('Aircond')">+ Add Aircond Row (加一行冷气)</button>
+          <button class="add-row-bar" onclick="addListingRow('Aircond')">+ Add Aircond Row</button>
         </div>
 
         <!-- 4. ELECTRIC APPLIANCE -->
         <div class="listing-section" id="sec-Electric">
           <div class="sec-head">
-            <h3>4. ELECTRIC APPLIANCE LISTING</h3>
+            <h3>04. ELECTRIC APPLIANCE LISTING</h3>
             <div class="sec-actions">
-              <button class="btn btn-sm" onclick="openCatalogueModal('Electric_Appliance')">+ 母库选品</button>
-              <button class="btn btn-sm" onclick="addListingRow('Electric')">+ 加一行</button>
-              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Electric')">单独导出 PDF</button>
+              <button class="btn btn-sm" onclick="openCatalogueModal('Electric_Appliance')">+ Pick from Catalogue</button>
+              <button class="btn btn-sm" onclick="addListingRow('Electric')">+ Add Row</button>
+              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Electric')">Export Electric PDF</button>
             </div>
           </div>
           <table class="spec-table">
             <thead>
               <tr>
                 <th style="width:4%; text-align:center;">No.</th>
-                <th style="width:28%;">Appliance Description &amp; Website Link</th>
-                <th style="width:15%; text-align:center;">Product Image</th>
+                <th style="width:29%;">Appliance Description &amp; Website Link</th>
+                <th style="width:14%; text-align:center;">Image</th>
                 <th style="width:13%;">Power / Spec</th>
-                <th style="width:7%;">Qty</th>
+                <th style="width:6%; text-align:center;">Qty</th>
                 <th style="width:14%;">Location / Area</th>
-                <th style="width:13%;">Remark</th>
-                <th class="col-act" style="width:6%; text-align:center;">操作</th>
+                <th style="width:14%;">Remark</th>
+                <th class="col-act" style="width:6%; text-align:center;">Act</th>
               </tr>
             </thead>
             <tbody id="tbody-Electric"></tbody>
           </table>
-          <button class="add-row-bar" onclick="addListingRow('Electric')">+ Add Electric Appliance Row (加一行电器)</button>
+          <button class="add-row-bar" onclick="addListingRow('Electric')">+ Add Electric Appliance Row</button>
         </div>
 
         <!-- 5. SANITARY -->
         <div class="listing-section" id="sec-Sanitary">
           <div class="sec-head">
-            <h3>5. SANITARY APPLIANCE LISTING</h3>
+            <h3>05. SANITARY APPLIANCE LISTING</h3>
             <div class="sec-actions">
-              <button class="btn btn-sm" onclick="openCatalogueModal('Sanitary')">+ 母库选品</button>
-              <button class="btn btn-sm" onclick="addListingRow('Sanitary')">+ 加一行</button>
-              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Sanitary')">单独导出 PDF</button>
+              <button class="btn btn-sm" onclick="openCatalogueModal('Sanitary')">+ Pick from Catalogue</button>
+              <button class="btn btn-sm" onclick="addListingRow('Sanitary')">+ Add Row</button>
+              <button class="btn btn-sm btn-gold" onclick="exportSingleListing('Sanitary')">Export Sanitary PDF</button>
             </div>
           </div>
           <table class="spec-table">
             <thead>
               <tr>
                 <th style="width:4%; text-align:center;">No.</th>
-                <th style="width:28%;">Sanitary Description &amp; Website Link</th>
-                <th style="width:15%; text-align:center;">Product Image</th>
+                <th style="width:29%;">Sanitary Description &amp; Website Link</th>
+                <th style="width:14%; text-align:center;">Image</th>
                 <th style="width:13%;">Finishing / Color</th>
-                <th style="width:7%;">Qty</th>
+                <th style="width:6%; text-align:center;">Qty</th>
                 <th style="width:14%;">Location / Area</th>
-                <th style="width:13%;">Remark</th>
-                <th class="col-act" style="width:6%; text-align:center;">操作</th>
+                <th style="width:14%;">Remark</th>
+                <th class="col-act" style="width:6%; text-align:center;">Act</th>
               </tr>
             </thead>
             <tbody id="tbody-Sanitary"></tbody>
           </table>
-          <button class="add-row-bar" onclick="addListingRow('Sanitary')">+ Add Sanitary Row (加一行卫浴)</button>
+          <button class="add-row-bar" onclick="addListingRow('Sanitary')">+ Add Sanitary Row</button>
         </div>
 
-        <div style="font-size:10px; color:var(--muted); margin-top:8px;">
-          <strong>Notes:</strong> Supply responsibility (Contractor / Owner) follows the confirmed Quotation / BQ. Color temperature swatches are for reference only; actual illumination varies by ceiling height &amp; wall finish.
+        <div style="font-size:9.5px; color:var(--muted); margin-top:8px;">
+          <strong>Notes &amp; Disclaimer:</strong> All quantities, cut-out dimensions, and point locations are subject to final site measurement. Supply responsibility (Owner / Contractor) strictly follows the confirmed BQ / Quotation. Color temperature swatches are for reference only.
         </div>
         <div class="signoff-footer">
-          <div class="sign-col"><div class="sign-line"></div><strong>Prepared By:</strong> Glassic Conzept Sdn Bhd<br>Date:</div>
-          <div class="sign-col"><div class="sign-line"></div><strong>Confirmed &amp; Approved By:</strong> Client / Owner<br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Prepared By (Glassic Conzept Sdn Bhd)</strong><br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Confirmed &amp; Approved By (Client Sign-Off / Date)</strong><br>Date:</div>
         </div>
       </div>
     </div>
@@ -906,39 +1013,39 @@
             </div>
           </div>
           <div class="no-print">
-            <button class="btn btn-primary" onclick="exportMomPDF()">🖨️ 导出 MOM A4 PDF</button>
+            <button class="btn btn-primary" onclick="exportMomPDF()">🖨️ Export MOM A4 PDF</button>
           </div>
         </div>
 
         <div class="mom-grid">
           <div class="no-print" style="background:#F9FAFB; padding:14px; border-radius:8px; border:1px solid var(--line);">
-            <h4 style="margin-bottom:10px; color:var(--ink);">+ 新增会议记录 (提交后永久锁死不可篡改)</h4>
+            <h4 style="margin-bottom:10px; color:var(--ink);">+ New MOM Entry (Locked Upon Submission)</h4>
             <div class="form-group">
               <label>MOM Reference / Title</label>
               <input type="text" id="momTitleInput" placeholder="e.g. MOM #01 — Site Walk & M&E Point Confirmation">
             </div>
             <div class="form-group">
-              <label>Attendees (出席人员)</label>
+              <label>Attendees</label>
               <input type="text" id="momAttendeesInput" placeholder="e.g. Owner, Glassic Team, Wireman Ah Seng">
             </div>
             <div class="form-group">
-              <label>Discussion Points, Decisions &amp; VO Impact (会议内容与决议)</label>
+              <label>Discussion Points, Decisions &amp; VO Impact</label>
               <textarea id="momBodyInput" rows="7" class="cell-textarea" placeholder="1. Master bedroom downlight position confirmed...&#10;2. Client requested extra 2x 13A sockets (Subject to VO)..."></textarea>
             </div>
-            <button class="btn btn-brand" style="width:100%; padding:10px;" onclick="submitLockedMom()">🔒 提交并永久锁定 MOM 记录</button>
+            <button class="btn btn-primary" style="width:100%; padding:10px;" onclick="submitLockedMom()">🔒 Submit &amp; Lock MOM Record</button>
           </div>
 
           <div>
-            <h4 style="margin-bottom:10px; color:var(--ink);">已存档 MOM 历史记录 (只增不改)</h4>
+            <h4 style="margin-bottom:10px; color:var(--ink);">Saved MOM History (Append-Only)</h4>
             <div id="momHistoryList">
-              <div style="color:var(--muted); font-size:12px;">暂无已保存的 MOM 记录。</div>
+              <div style="color:var(--muted); font-size:12px;">No saved MOM records for this project yet.</div>
             </div>
           </div>
         </div>
 
         <div class="signoff-footer">
-          <div class="sign-col"><div class="sign-line"></div><strong>Recorded By:</strong> Glassic Conzept Sdn Bhd<br>Date:</div>
-          <div class="sign-col"><div class="sign-line"></div><strong>Acknowledged By:</strong> Client / Contractor<br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Recorded By (Glassic Conzept Sdn Bhd)</strong><br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Acknowledged By (Client / Contractor)</strong><br>Date:</div>
         </div>
       </div>
     </div>
@@ -946,37 +1053,37 @@
     <!-- ==================== TAB 3: PROJECT TRACKING & VISUAL CALENDAR ==================== -->
     <div id="viewTracking" style="display:none;">
       <div class="milestone-alert" id="milestoneAlertBanner">
-        <span id="milestoneAlertText">★ Milestone 达成提醒</span>
-        <button class="btn btn-sm btn-gold" onclick="document.getElementById('milestoneAlertBanner').style.display='none'">知道了</button>
+        <span id="milestoneAlertText">★ Milestone Reached</span>
+        <button class="btn btn-sm btn-gold" onclick="document.getElementById('milestoneAlertBanner').style.display='none'">Dismiss</button>
       </div>
 
       <div class="trk-toolbar no-print">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
           <div class="field-inline">
-            <label>日历月份 (Month)</label>
+            <label>Calendar Month</label>
             <input type="month" id="calMonthInput" value="2026-07" onchange="renderTrackingTable()">
           </div>
-          <button class="btn btn-brand" onclick="applyStandard28Template()">+ 套用 28 项标准工期模板</button>
-          <button class="btn" onclick="addSingleTrackingRow()">+ 加一行工序</button>
-          <button class="btn" onclick="openBatchSubconModal()">👷 批量绑定 Sub-con</button>
-          <button class="btn" id="btnSubconDir" onclick="openSubconDirModal()">📒 Sub-con 名录</button>
+          <button class="btn btn-primary" onclick="applyStandard28Template()">+ Load 28 Standard Stages</button>
+          <button class="btn" onclick="addSingleTrackingRow()">+ Add Stage Row</button>
+          <button class="btn" onclick="openBatchSubconModal()">👷 Batch Assign Sub-con</button>
+          <button class="btn" id="btnSubconDir" onclick="openSubconDirModal()">📒 Sub-con Directory</button>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-          <button class="btn btn-sm active" id="btnViewInternal" onclick="setTrackingMode('internal')">内部工地管控版</button>
-          <button class="btn btn-sm" id="btnViewClient" onclick="setTrackingMode('client')">屋主汇报版 (隐藏 Sub-con)</button>
-          <button class="btn btn-brand" onclick="saveTrackingToCloud()">💾 保存进度云端</button>
-          <button class="btn btn-primary" onclick="exportTrackingLandscapePDF()">🖨️ 导出 A4 横向 PDF</button>
+          <button class="btn btn-sm active" id="btnViewInternal" onclick="setTrackingMode('internal')">Internal Control View</button>
+          <button class="btn btn-sm" id="btnViewClient" onclick="setTrackingMode('client')">Client Report View (Hide Sub-con)</button>
+          <button class="btn btn-gold" onclick="saveTrackingToCloud()">💾 Save Schedule</button>
+          <button class="btn btn-primary" onclick="exportTrackingLandscapePDF()">🖨️ Export A4 Landscape PDF</button>
         </div>
       </div>
 
       <div class="trk-toolbar no-print" style="padding:7px 14px;">
         <div class="legend-pills">
-          <span class="leg-item"><span class="leg-dot" style="background:var(--done);"></span> 100% 已完工</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--sched);"></span> 已确认排期 (Confirmed)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--tbc-bg); border:1px dashed var(--tbc-border);"></span> 时间待定 (Time TBC)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--late);"></span> 已逾期 (Overdue)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:var(--sun-bg); border:1px solid #FCA5A5;"></span> 周日休工日 (SUN)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--done);"></span> 100% Completed</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--sched);"></span> Confirmed Schedule</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--tbc-bg); border:1px dashed var(--tbc-border);"></span> Time TBC</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--late);"></span> Overdue</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--sun-bg); border:1px solid #FCA5A5;"></span> Sunday Rest Day (SUN)</span>
         </div>
         <div id="overallStatsText" style="font-size:12px; font-weight:700; color:var(--ink);">Overall Progress: 0%</div>
       </div>
@@ -987,12 +1094,12 @@
             <div class="gc-mini" style="width:42px; height:42px; font-size:16px;">GC</div>
             <div class="doc-company">
               <h2>GLASSIC CONZEPT SDN BHD</h2>
-              <p>Project Master Schedule &amp; Site Progress Tracker • <span id="trkModeBadge" style="font-weight:700; color:var(--brand-green);">INTERNAL SITE CONTROL</span></p>
+              <p>Project Master Schedule &amp; Site Progress Tracker • <span id="trkModeBadge" style="font-weight:700; color:var(--ink);">INTERNAL SITE CONTROL</span></p>
             </div>
           </div>
           <div class="doc-meta">
             <div class="doc-type-title">Project Progress &amp; Gantt Schedule</div>
-            <div><strong>Project:</strong> <span class="metaProjName">Alam Jaya Residence</span> | <strong>Month:</strong> <span id="metaCalMonth">Jul-2026</span></div>
+            <div><strong>Project:</strong> <span class="metaProjName">Alam Jaya Residence</span> | <strong>Month:</strong> <span id="metaCalMonth">Jul-26</span></div>
             <div><strong>Updated:</strong> <span class="metaDate">-</span> | <strong>Overall:</strong> <span id="metaOverallPct">0%</span></div>
           </div>
         </div>
@@ -1004,12 +1111,12 @@
           </table>
         </div>
 
-        <div style="font-size:10px; color:var(--muted); margin-top:8px;">
-          <strong>Notes:</strong> Sunday columns (SUN) are marked as non-working rest days per residential/JMB regulations. Target dates are subject to site readiness &amp; VO approvals.
+        <div style="font-size:9.5px; color:var(--muted); margin-top:8px;">
+          <strong>Notes:</strong> Sunday columns (SUN) are marked as non-working rest days per residential / JMB regulations. Target dates are subject to site readiness &amp; VO approvals.
         </div>
         <div class="signoff-footer">
-          <div class="sign-col"><div class="sign-line"></div><strong>Prepared By:</strong> Glassic Conzept Sdn Bhd<br>Date:</div>
-          <div class="sign-col"><div class="sign-line"></div><strong>Acknowledged By:</strong> Client / Owner<br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Prepared By (Glassic Conzept Sdn Bhd)</strong><br>Date:</div>
+          <div class="sign-col"><div class="sign-line"></div><strong>Acknowledged By (Client Sign-Off / Date)</strong><br>Date:</div>
         </div>
       </div>
     </div>
@@ -1021,8 +1128,8 @@
 <div class="modal-backdrop" id="catalogueModal">
   <div class="modal-box" style="max-width:720px;">
     <div class="modal-head">
-      <h3>📚 Master Catalogue 母库选品</h3>
-      <button class="btn btn-sm" onclick="closeModal('catalogueModal')">✕ 关闭</button>
+      <h3>📚 Master Catalogue</h3>
+      <button class="btn btn-sm" onclick="closeModal('catalogueModal')">✕ Close</button>
     </div>
     <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
       <button class="btn btn-sm" onclick="renderCatalogueList('Lighting')">Lighting</button>
@@ -1039,8 +1146,8 @@
 <div class="modal-backdrop" id="historyModal">
   <div class="modal-box" style="max-width:680px;">
     <div class="modal-head">
-      <h3>📂 云端项目历史档案 (Project History)</h3>
-      <button class="btn btn-sm" onclick="closeModal('historyModal')">✕ 关闭</button>
+      <h3>📂 Saved Project Revisions</h3>
+      <button class="btn btn-sm" onclick="closeModal('historyModal')">✕ Close</button>
     </div>
     <div id="historyListBody"></div>
   </div>
@@ -1050,13 +1157,13 @@
 <div class="modal-backdrop" id="checklistModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="chkModalTitle">☑ 现场打勾验收清单</h3>
-      <button class="btn btn-sm" onclick="closeModal('checklistModal')">完成并关闭</button>
+      <h3 id="chkModalTitle">☑ Site Inspection Checklist</h3>
+      <button class="btn btn-sm" onclick="closeModal('checklistModal')">Done</button>
     </div>
     <div id="chkModalBody"></div>
     <div style="display:flex; gap:6px; margin-top:10px;">
-      <input type="text" id="newChkInput" class="cell-input" placeholder="新增自定义验收小项...">
-      <button class="btn btn-brand" onclick="addChecklistItem()">+ 添加</button>
+      <input type="text" id="newChkInput" class="cell-input" placeholder="Add custom checklist item...">
+      <button class="btn btn-primary" onclick="addChecklistItem()">+ Add</button>
     </div>
   </div>
 </div>
@@ -1065,47 +1172,47 @@
 <div class="modal-backdrop" id="issueModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3 id="issueModalTitle">⚠️ 问题 / 延期留底记录 (Append-Only)</h3>
-      <button class="btn btn-sm" onclick="closeModal('issueModal')">✕ 关闭</button>
+      <h3 id="issueModalTitle">⚠️ Issue &amp; Delay Log (Append-Only)</h3>
+      <button class="btn btn-sm" onclick="closeModal('issueModal')">✕ Close</button>
     </div>
     <div style="background:#F9FAFB; padding:10px; border-radius:8px; border:1px solid var(--line); margin-bottom:12px;">
-      <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">登记新问题 / 屋主延迟 / 现场障碍 (提交后不可删除)</label>
-      <textarea id="newIssueText" rows="2" class="cell-textarea" placeholder="例如：屋主延迟确认地砖款式，导致 Tiling 顺延 4 天..."></textarea>
-      <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="appendIssueLog()">+ 登记问题留底</button>
+      <label style="font-size:11px; font-weight:700; display:block; margin-bottom:4px;">Log New Issue / Client Delay / Site Constraint (Immutable)</label>
+      <textarea id="newIssueText" rows="2" class="cell-textarea" placeholder="e.g. Client delayed tile selection confirmation; tiling shifted by 4 days..."></textarea>
+      <button class="btn btn-danger btn-sm" style="margin-top:6px;" onclick="appendIssueLog()">+ Record Issue</button>
     </div>
     <div id="issueListBody"></div>
   </div>
 </div>
 
-<!-- 5. Schedule Quick Edit Modal (Click Gantt Bar/Cell) -->
+<!-- 5. Schedule Quick Edit Modal -->
 <div class="modal-backdrop" id="schedModal">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-head">
-      <h3 id="schedModalTitle">📅 调整排期与日历显示</h3>
-      <button class="btn btn-sm" onclick="closeModal('schedModal')">✕ 取消</button>
+      <h3 id="schedModalTitle">📅 Edit Schedule Bar</h3>
+      <button class="btn btn-sm" onclick="closeModal('schedModal')">✕ Cancel</button>
     </div>
     <div class="form-group">
-      <label>开始日期 (Start Date)</label>
+      <label>Start Date</label>
       <input type="date" id="schedStartInput">
     </div>
     <div class="form-group">
-      <label>结束日期 (End Date)</label>
+      <label>End Date</label>
       <input type="date" id="schedEndInput">
     </div>
     <div class="form-group">
-      <label>排期状态 (Calendar Bar Status)</label>
+      <label>Schedule Status</label>
       <select id="schedStatusInput" class="cell-select" style="padding:8px;">
-        <option value="scheduled">已确认排期 (暖琥珀金 Confirmed)</option>
-        <option value="tbc">时间待定 / 已通知工头 (雾霾蓝虚线 Time TBC)</option>
-        <option value="late">已逾期警示 (珊瑚红 Overdue)</option>
-        <option value="done">100% 已完工 (高级青绿 Completed)</option>
+        <option value="scheduled">Confirmed Schedule (Amber Gold)</option>
+        <option value="tbc">Time TBC / Informed Sub-con (Dashed Gray)</option>
+        <option value="late">Overdue Alert (Red)</option>
+        <option value="done">100% Completed (Slate)</option>
       </select>
     </div>
     <div class="form-group">
-      <label>日历条短标签 (显示在色块上，如 Indoor / Light Install)</label>
-      <input type="text" id="schedShortLabelInput" placeholder="例如：Outdoor Shoe Cabinet">
+      <label>Calendar Bar Label (e.g. Indoor / Light Install)</label>
+      <input type="text" id="schedShortLabelInput" placeholder="e.g. Outdoor Shoe Cabinet">
     </div>
-    <button class="btn btn-brand" style="width:100%; padding:9px;" onclick="saveSchedModal()">确认更新日历</button>
+    <button class="btn btn-primary" style="width:100%; padding:9px;" onclick="saveSchedModal()">Update Calendar</button>
   </div>
 </div>
 
@@ -1113,18 +1220,18 @@
 <div class="modal-backdrop" id="batchSubconModal">
   <div class="modal-box" style="max-width:440px;">
     <div class="modal-head">
-      <h3>👷 批量替换本项目 Sub-con</h3>
-      <button class="btn btn-sm" onclick="closeModal('batchSubconModal')">✕ 关闭</button>
+      <h3>👷 Batch Replace Sub-con</h3>
+      <button class="btn btn-sm" onclick="closeModal('batchSubconModal')">✕ Close</button>
     </div>
     <div class="form-group">
-      <label>原默认 Sub-con 名称</label>
+      <label>Current Sub-con Name</label>
       <select id="batchOldSubcon" class="cell-select" style="padding:8px;"></select>
     </div>
     <div class="form-group">
-      <label>替换为新 Sub-con 名称</label>
-      <input type="text" id="batchNewSubcon" placeholder="输入本项目实际负责工头名字">
+      <label>Replace With New Sub-con Name</label>
+      <input type="text" id="batchNewSubcon" placeholder="Enter new Sub-con name">
     </div>
-    <button class="btn btn-brand" style="width:100%; padding:9px;" onclick="applyBatchSubcon()">一键批量替换</button>
+    <button class="btn btn-primary" style="width:100%; padding:9px;" onclick="applyBatchSubcon()">Apply Batch Replace</button>
   </div>
 </div>
 
@@ -1132,18 +1239,18 @@
 <div class="modal-backdrop" id="subconDirModal">
   <div class="modal-box" style="max-width:660px;">
     <div class="modal-head">
-      <h3>📒 公司默认 Sub-con 绑定名录</h3>
-      <button class="btn btn-sm" onclick="closeModal('subconDirModal')">✕ 关闭</button>
+      <h3>📒 Default Sub-con Directory</h3>
+      <button class="btn btn-sm" onclick="closeModal('subconDirModal')">✕ Close</button>
     </div>
     <div id="subconDirBody" style="max-height:55vh; overflow-y:auto;"></div>
     <div style="margin-top:10px; display:flex; justify-content:flex-end; gap:8px;">
-      <button class="btn btn-brand" onclick="saveSubconDirCloud()">💾 保存名录至云端</button>
+      <button class="btn btn-primary" onclick="saveSubconDirCloud()">💾 Save Directory to Cloud</button>
     </div>
   </div>
 </div>
 
 <script>
-const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwmsEMv-Rlh1dbA6zFc3AJoYjrdFsY0Z_l6U6O0yH4y7LywY2-DuXISVI2qP5WJep5h/exec";
+const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwcmWL6PQr2cNRBWkiH6rtm4d2my18TSWGAXfze66qfLn8W0ckgxkDE1GOyGW_aM9Wb/exec";
 
 let SESSION = {
   username: "",
@@ -1159,90 +1266,95 @@ let SESSION = {
 
 const PRESETS = {
   Lighting: [
-    "LED Downlight Eyeball Antiglare (85mm Cut-out)",
-    "LED Surface Round Downlight",
+    "Downlight Eyeball Antiglare 8W/10W (85mm cut-out)",
+    "Downlight Eyeball Antiglare 8W (Bathroom IP44)",
+    "Surface Downlight 18W",
     "LED Magnetic Track Light",
     "LED T5 Cove Strip Light",
-    "Decorative Pendant Light",
-    "Wall Light / Sconce",
-    "Outdoor Waterproof Wall / Pillar Light",
+    "Pendant Light",
+    "Wall Light",
+    "Door Bell",
+    "Landscape Light",
+    "Landscape Bollard",
+    "Gate Lighting",
+    "Yard Wall Light",
     "Custom / Other..."
   ],
   Fan: [
-    "DC Ceiling Fan 56\" (5-Blade with Remote)",
-    "DC Ceiling Fan 48\" (with LED Light)",
-    "DC Ceiling Fan 42\" (Bedroom)",
-    "Airegard Ceiling Exhaust Fan (8\" / 10\")",
-    "Wall Mounted Fan 16\"",
+    "Ceiling Fan 56\"",
+    "Ceiling Fan 48\"",
+    "Ceiling Fan 42\"",
+    "Wall Fan 16\"",
+    "Exhaust Fan (Airegard / Houm)",
     "Custom / Other..."
   ],
   Aircond: [
-    "1.0 HP Inverter Air Conditioner",
-    "1.5 HP Inverter Air Conditioner",
-    "2.0 HP Inverter Air Conditioner",
-    "2.5 HP Inverter Air Conditioner",
-    "3.0 HP Ceiling Cassette Inverter Aircond",
+    "Aircond 1.0HP",
+    "Aircond 1.5HP",
+    "Aircond 2.0HP",
+    "Aircond 2.5HP",
+    "Aircond 3.0HP",
     "Custom / Other..."
   ],
   Electric: [
-    "Cooker Hood (Slanted / Slim)",
-    "Induction Hob",
-    "Gas Hob",
-    "Built-in Oven",
-    "Built-in Microwave",
-    "Refrigerator / Fridge",
+    "Hood",
+    "Hob (Induction)",
+    "Hob (Gas)",
+    "Oven",
+    "Microwave",
+    "Fridge",
     "Freezer",
-    "Washing Machine / Washer Dryer",
+    "Washing Machine",
     "Dishwasher",
-    "Smart TV",
+    "TV",
     "Wine Chiller",
     "Custom / Other..."
   ],
   Sanitary: [
-    "Instant Water Heater (with DC Pump)",
-    "Storage Water Heater Tank",
-    "One-Piece WC (Water Closet)",
+    "Instant Water Heater",
+    "Water Heater Tank",
+    "WC",
     "Smart WC",
-    "Countertop / Undermount Ceramic Basin",
-    "Basin Mixer / Water Faucet",
-    "Kitchen Sink (Undermount / Topmount)",
-    "Kitchen Sink Water Tap",
-    "Concealed Rain Shower Set & Shower Head",
-    "Freestanding / Built-in Bathtub",
-    "Hand Bidet Spray Set",
+    "Basin",
+    "Water Faucet",
+    "Kitchen Sink",
+    "Water Tap",
+    "Shower Head",
+    "Bathtub",
+    "Bidet",
     "Custom / Other..."
   ]
 };
 
 const STANDARD_28_STAGES = [
-  { no: 1, name: "01 Design Stage", defaultScope: "Layout, 3D rendering & construction drawing sign-off", subcon: "Glassic Design Team", milestone: "", checks: ["Layout Plan 签核", "3D 效果图确认", "施工图出图"] },
-  { no: 2, name: "02 Site Meeting", defaultScope: "Site measurement, M&E point marking & JMB briefing", subcon: "Glassic Site Team", milestone: "", checks: ["现场复尺完成", "水电点位放样", "管理处申请提交"] },
-  { no: 3, name: "03 Material Preparation", defaultScope: "Tiles, sanitary wares, lighting & fittings ordering", subcon: "Glassic Procurement", milestone: "", checks: ["瓷砖下单确认", "卫浴五金订购", "灯具风扇备货"] },
-  { no: 4, name: "04 Site Protection Work", defaultScope: "Common corridor, lift lobby & existing floor protection", subcon: "Ah Wah General Works", milestone: "", checks: ["电梯走廊保护", "原有地砖防刮保护"] },
-  { no: 5, name: "05 Demolition Work", defaultScope: "Wall & floor tile hacking, debris clearing & disposal", subcon: "Ah Wah Hacking", milestone: "", checks: ["打拆定位核对", "废料清运干净"] },
-  { no: 6, name: "06 Builder Work - Bathroom & Wet Work", defaultScope: "Brickwork, plastering, waterproofing & 48hr ponding test", subcon: "Uncle Tan Wetworks", milestone: "★ Progress Claim", checks: ["砌砖批荡完成", "防水涂刷 2 遍", "48小时闭水测试通过"] },
-  { no: 7, name: "07 Windows & Aluminium Door Installation Work", defaultScope: "Aluminium sliding doors, casement windows & shower screen", subcon: "AluTech Ming", milestone: "", checks: ["门窗框安装水平", "玻璃胶收口密封"] },
-  { no: 8, name: "08 Tilling Work", defaultScope: "Floor & wall homogeneous/ceramic tiles laying & grouting", subcon: "Uncle Tan Tiling", milestone: "", checks: ["地砖空鼓检查", "美缝填缝完成", "排水坡度测试"] },
-  { no: 9, name: "09 M&E Work", defaultScope: "Concealed wiring, DB box upgrade, 13A/20A & lighting points", subcon: "Wireman Ah Seng", milestone: "", checks: ["暗管开槽拉线", "总电箱回路测试", "冷气热水器专线"] },
-  { no: 10, name: "10 Internet Cable", defaultScope: "Cat6 network cabling & fiber termination point relocation", subcon: "Wireman Ah Seng", milestone: "", checks: ["网线通断测试", "面板位置核对"] },
-  { no: 11, name: "11 CCTV & Alarm System", defaultScope: "CCTV camera cabling, NVR setup & smart door lock prep", subcon: "SecuTech Jason", milestone: "", checks: ["监控点位拉线", "手机远程画面测试"] },
-  { no: 12, name: "12 Lighting Installation Work", defaultScope: "Downlights, LED strips, track & pendant lights installation", subcon: "Wireman Ah Seng", milestone: "", checks: ["灯具色温型号核对", "全屋亮灯测试"] },
-  { no: 13, name: "13 Ceiling Work", defaultScope: "Plaster ceiling, L-box, LED cove trough & access panel", subcon: "Ceiling Lim", milestone: "", checks: ["吊顶龙骨水平", "灯孔尺寸核对", "检修口预留"] },
-  { no: 14, name: "14 Airconditioner Work", defaultScope: "Concealed copper piping, drain pipe & indoor/outdoor units", subcon: "CoolAir Kelvin", milestone: "", checks: ["铜管保温包扎", "排水管坡度测试", "内外机试机运行"] },
-  { no: 15, name: "15 Carpentry Work - Off Site Fabrication", defaultScope: "Workshop fabrication of kitchen, wardrobe & TV cabinets", subcon: "GC Factory Team", milestone: "★ 30% Carpentry Milestone", checks: ["现场复尺下单", "板材五金备料", "工厂开料组装"] },
-  { no: 16, name: "16 Carpentry Work - Installation Work", defaultScope: "Site installation of built-in cabinets, doors & hardware", subcon: "GC Carpentry Site", milestone: "", checks: ["柜体进场验货", "柜身组装定位", "门板五金调校", "收口打胶清洁"] },
-  { no: 17, name: "17 Painting Work - Interior & Exterior", defaultScope: "Full house wall skim coat, primer & 2-coat paint finish", subcon: "Painter Muthu", milestone: "", checks: ["墙面打磨补灰", "底漆涂刷", "两遍面漆完工"] },
-  { no: 18, name: "18 Flooring SPC & Garden Decking", defaultScope: "SPC click flooring, skirting & outdoor timber decking", subcon: "FloorPro Alex", milestone: "", checks: ["地面平整度检查", "SPC 铺装收边"] },
-  { no: 19, name: "19 Quartz Off-Side Fabrication", defaultScope: "Quartz stone countertop measurement & off-site cutting", subcon: "StoneCraft Lee", milestone: "", checks: ["柜体到位后精准复尺", "台盆炉灶开孔确认"] },
-  { no: 20, name: "20 Quartz Installation Work", defaultScope: "Kitchen & island quartz tabletop installation & sealing", subcon: "StoneCraft Lee", milestone: "", checks: ["台面拼接打磨", "挡水条与胶缝处理"] },
-  { no: 21, name: "21 Auto gate & security door Installation", defaultScope: "Main security door & auto-gate motor installation", subcon: "SecureDoor Wong", milestone: "", checks: ["门扇开关顺畅", "自动门遥控测试"] },
-  { no: 22, name: "22 Solar Panel", defaultScope: "Roof solar PV panels, inverter & net metering setup", subcon: "SunPower Team", milestone: "", checks: ["支架防水固定", "逆变器并网检查"] },
-  { no: 23, name: "23 Plumbing Work", defaultScope: "WC, basin, taps, rain shower, sink & water heater fixing", subcon: "Plumber Ah Chong", milestone: "", checks: ["洁具安装水平", "加压试水无渗漏"] },
-  { no: 24, name: "24 Curtain Installation Work", defaultScope: "Curtain tracks, pelmet rods, day sheers & night drapes", subcon: "Curtain & Blind May", milestone: "", checks: ["轨道安装牢固", "窗帘挂装熨烫"] },
-  { no: 25, name: "25 Loose Furniture Delivery", defaultScope: "Sofa, dining set, bedframes & mattresses placement", subcon: "Glassic Logistics", milestone: "", checks: ["家具搬运无磕碰", "按平面图摆放到位"] },
-  { no: 26, name: "26 Landscaping", defaultScope: "Garden turfing, planter boxes & outdoor greenery setup", subcon: "GreenScape Ho", milestone: "", checks: ["种植土与排水", "植物造型到位"] },
-  { no: 27, name: "27 Cleaning Work", defaultScope: "Post-renovation chemical wash & detailed interior cleaning", subcon: "CleanPro Team", milestone: "", checks: ["全屋除尘除胶", "玻璃卫浴深度清洁"] },
-  { no: 28, name: "28 Touchup Work", defaultScope: "Final defect rectification & key handover to Owner", subcon: "Glassic Site Team", milestone: "★ Final Handover Claim", checks: ["全屋 Defect 执漏完成", "屋主联合验收签字", "移交钥匙"] }
+  { no: 1, name: "01 Design Stage", defaultScope: "Layout, 3D rendering & construction drawing sign-off", subcon: "Glassic Design Team", milestone: "", checks: ["Layout Plan Signed Off", "3D Rendering Approved", "Construction Drawings Issued"] },
+  { no: 2, name: "02 Site Meeting", defaultScope: "Site measurement, M&E point marking & JMB briefing", subcon: "Glassic Site Team", milestone: "", checks: ["Site Measurement Completed", "M&E Point Marking Done", "JMB/MC Application Submitted"] },
+  { no: 3, name: "03 Material Preparation", defaultScope: "Tiles, sanitary wares, lighting & fittings ordering", subcon: "Glassic Procurement", milestone: "", checks: ["Tiles Ordered", "Sanitary Wares Ordered", "Lighting & Fan Stock Ready"] },
+  { no: 4, name: "04 Site Protection Work", defaultScope: "Common corridor, lift lobby & existing floor protection", subcon: "Ah Wah General Works", milestone: "", checks: ["Corridor & Lift Protection", "Existing Floor Protection"] },
+  { no: 5, name: "05 Demolition Work", defaultScope: "Wall & floor tile hacking, debris clearing & disposal", subcon: "Ah Wah Hacking", milestone: "", checks: ["Hacking Lines Verified", "Debris Cleared & Disposed"] },
+  { no: 6, name: "06 Builder Work - Bathroom & Wet Work", defaultScope: "Brickwork, plastering, waterproofing & 48hr ponding test", subcon: "Uncle Tan Wetworks", milestone: "★ Progress Claim", checks: ["Brickwork & Plastering Done", "Waterproofing 2 Coats Applied", "48-Hr Ponding Test Passed"] },
+  { no: 7, name: "07 Windows & Aluminium Door Installation Work", defaultScope: "Aluminium sliding doors, casement windows & shower screen", subcon: "AluTech Ming", milestone: "", checks: ["Frame Level & Alignment", "Silicone Sealing Completed"] },
+  { no: 8, name: "08 Tilling Work", defaultScope: "Floor & wall homogeneous/ceramic tiles laying & grouting", subcon: "Uncle Tan Tiling", milestone: "", checks: ["Hollowness Check Passed", "Tile Grouting Completed", "Floor Gradient Drainage Test"] },
+  { no: 9, name: "09 M&E Work", defaultScope: "Concealed wiring, DB box upgrade, 13A/20A & lighting points", subcon: "Wireman Ah Seng", milestone: "", checks: ["Concealed Conduit & Wiring", "DB Box Circuit Test", "AC & Heater Dedicated Lines"] },
+  { no: 10, name: "10 Internet Cable", defaultScope: "Cat6 network cabling & fiber termination point relocation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Cat6 Continuity Test", "Data Point Location Checked"] },
+  { no: 11, name: "11 CCTV & Alarm System", defaultScope: "CCTV camera cabling, NVR setup & smart door lock prep", subcon: "SecuTech Jason", milestone: "", checks: ["Camera Cabling Done", "Mobile Live View Tested"] },
+  { no: 12, name: "12 Lighting Installation Work", defaultScope: "Downlights, LED strips, track & pendant lights installation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Watt & Color Temp Verified", "Full House Lighting Test"] },
+  { no: 13, name: "13 Ceiling Work", defaultScope: "Plaster ceiling, L-box, LED cove trough & access panel", subcon: "Ceiling Lim", milestone: "", checks: ["Ceiling Framing Level", "Downlight Cut-out Verified", "Access Panel Installed"] },
+  { no: 14, name: "14 Airconditioner Work", defaultScope: "Concealed copper piping, drain pipe & indoor/outdoor units", subcon: "CoolAir Kelvin", milestone: "", checks: ["Insulation & Piping Done", "Drain Pipe Gradient Test", "Indoor/Outdoor Commissioning"] },
+  { no: 15, name: "15 Carpentry Work - Off Site Fabrication", defaultScope: "Workshop fabrication of kitchen, wardrobe & TV cabinets", subcon: "GC Factory Team", milestone: "★ 30% Carpentry Milestone", checks: ["Site Measurement Confirmed", "Board & Hardware Ready", "Workshop Assembly Done"] },
+  { no: 16, name: "16 Carpentry Work - Installation Work", defaultScope: "Site installation of built-in cabinets, doors & hardware", subcon: "GC Carpentry Site", milestone: "", checks: ["Carcass Delivery Check", "Carcass Installation & Leveling", "Doors & Hinges Alignment", "Silicone & Touch-up"] },
+  { no: 17, name: "17 Painting Work - Interior & Exterior", defaultScope: "Full house wall skim coat, primer & 2-coat paint finish", subcon: "Painter Muthu", milestone: "", checks: ["Skim Coat & Sanding", "Sealer Coat Applied", "2-Coat Top Finish Done"] },
+  { no: 18, name: "18 Flooring SPC & Garden Decking", defaultScope: "SPC click flooring, skirting & outdoor timber decking", subcon: "FloorPro Alex", milestone: "", checks: ["Subfloor Level Check", "SPC & Skirting Installed"] },
+  { no: 19, name: "19 Quartz Off-Side Fabrication", defaultScope: "Quartz stone countertop measurement & off-site cutting", subcon: "StoneCraft Lee", milestone: "", checks: ["Final Site Measurement", "Sink & Hob Cut-out Verified"] },
+  { no: 20, name: "20 Quartz Installation Work", defaultScope: "Kitchen & island quartz tabletop installation & sealing", subcon: "StoneCraft Lee", milestone: "", checks: ["Joint Polishing Done", "Backsplash & Sealing"] },
+  { no: 21, name: "21 Auto gate & security door Installation", defaultScope: "Main security door & auto-gate motor installation", subcon: "SecureDoor Wong", milestone: "", checks: ["Door Alignment & Lock Check", "Auto-Gate Motor Tested"] },
+  { no: 22, name: "22 Solar Panel", defaultScope: "Roof solar PV panels, inverter & net metering setup", subcon: "SunPower Team", milestone: "", checks: ["Roof Bracket Waterproofing", "Inverter Commissioning"] },
+  { no: 23, name: "23 Plumbing Work", defaultScope: "WC, basin, taps, rain shower, sink & water heater fixing", subcon: "Plumber Ah Chong", milestone: "", checks: ["Sanitary Fittings Leveled", "Water Pressure & Leak Test"] },
+  { no: 24, name: "24 Curtain Installation Work", defaultScope: "Curtain tracks, pelmet rods, day sheers & night drapes", subcon: "Curtain & Blind May", milestone: "", checks: ["Track Fixing Secure", "Curtains Hung & Steamed"] },
+  { no: 25, name: "25 Loose Furniture Delivery", defaultScope: "Sofa, dining set, bedframes & mattresses placement", subcon: "Glassic Logistics", milestone: "", checks: ["Defect-Free Delivery", "Placed Per Layout Plan"] },
+  { no: 26, name: "26 Landscaping", defaultScope: "Garden turfing, planter boxes & outdoor greenery setup", subcon: "GreenScape Ho", milestone: "", checks: ["Soil & Drainage Prep", "Planting Completed"] },
+  { no: 27, name: "27 Cleaning Work", defaultScope: "Post-renovation chemical wash & detailed interior cleaning", subcon: "CleanPro Team", milestone: "", checks: ["Dust & Adhesive Removal", "Glass & Bathroom Deep Clean"] },
+  { no: 28, name: "28 Touchup Work", defaultScope: "Final defect rectification & key handover to Owner", subcon: "Glassic Site Team", milestone: "★ Final Handover Claim", checks: ["All Defects Rectified", "Joint Client Inspection Signed", "Keys Handed Over"] }
 ];
 
 const SCOPE_PRESETS = [
@@ -1260,10 +1372,10 @@ let trackingTasks = [];
 let activeModalTaskIdx = -1;
 let trackingViewMode = "internal";
 
-// PWA Setup with GC Monogram Icon
+// PWA Setup with Deep Slate & Gold Monogram Icon
 (function setupPWA() {
   try {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#3D5C4D"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#E5C89E" stroke-width="10"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#E5C89E" font-family="Georgia,serif" font-weight="bold" font-size="210" letter-spacing="8">GC</text></svg>`;
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#1F2937"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C8A97E" stroke-width="10"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#C8A97E" font-family="Georgia,serif" font-weight="bold" font-size="210" letter-spacing="8">GC</text></svg>`;
     const iconDataUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
     const appleEl = document.getElementById("appleIcon");
     if (appleEl) appleEl.href = iconDataUrl;
@@ -1281,7 +1393,6 @@ let trackingViewMode = "internal";
   } catch (e) {}
 })();
 
-// Init default date
 document.getElementById("reportDateInput").value = new Date().toISOString().slice(0, 10);
 
 async function apiCall(payload) {
@@ -1306,14 +1417,14 @@ async function doLogin() {
   }
 
   btn.disabled = true;
-  btn.textContent = "验证权限中...";
+  btn.textContent = "Signing in...";
   try {
     const data = await apiCall({ action: "login", username: u, password: p });
     if (!data.ok) {
       errEl.textContent = data.error || "Login failed.";
       errEl.style.display = "block";
       btn.disabled = false;
-      btn.textContent = "Sign In 登录系统";
+      btn.textContent = "Sign In";
       return;
     }
     SESSION.username = data.user.username;
@@ -1328,10 +1439,10 @@ async function doLogin() {
 
     initWorkspaceAfterLogin();
   } catch (e) {
-    errEl.textContent = "Network error connecting to Google Apps Script.";
+    errEl.textContent = "Network error connecting to backend service.";
     errEl.style.display = "block";
     btn.disabled = false;
-    btn.textContent = "Sign In 登录系统";
+    btn.textContent = "Sign In";
   }
 }
 
@@ -1340,7 +1451,7 @@ function doLogout() {
   document.getElementById("mainApp").style.display = "none";
   document.getElementById("loginScreen").style.display = "flex";
   document.getElementById("loginBtn").disabled = false;
-  document.getElementById("loginBtn").textContent = "Sign In 登录系统";
+  document.getElementById("loginBtn").textContent = "Sign In";
 }
 
 function initWorkspaceAfterLogin() {
@@ -1351,7 +1462,6 @@ function initWorkspaceAfterLogin() {
   badge.textContent = SESSION.username + " (" + SESSION.role + ")";
   badge.className = "role-badge" + (SESSION.role === "Admin" ? " admin" : "");
 
-  // Enforce Freelancer project isolation dropdown
   const wrap = document.getElementById("projectInputWrap");
   if (SESSION.role !== "Admin") {
     const projs = SESSION.assignedProjects.length ? SESSION.assignedProjects : ["Unassigned"];
@@ -1366,7 +1476,6 @@ function initWorkspaceAfterLogin() {
     document.getElementById("logoBox").innerHTML = `<img src="${esc(SESSION.assets.Company_Logo)}" alt="Logo">`;
   }
 
-  // Start with clean blank rows for listings
   ["Lighting", "Fan", "Aircond", "Electric", "Sanitary"].forEach(cat => {
     if (!listingState[cat].length) addListingRow(cat, true);
   });
@@ -1383,10 +1492,10 @@ async function syncBootstrap() {
       SESSION.subcons = data.subcons || [];
       SESSION.trackingAll = data.tracking || [];
       onProjectChanged();
-      alert("✅ 云端数据同步完成！");
+      alert("Cloud data synced successfully.");
     }
   } catch (e) {
-    alert("同步失败，请检查网络连接。");
+    alert("Sync failed. Please check network connection.");
   }
 }
 
@@ -1421,10 +1530,9 @@ function switchTab(tab) {
 
 /* ==================== TAB 1: 5 LISTINGS LOGIC ==================== */
 function addListingRow(cat, silent) {
-  const blank = { desc: "", url: "", symbol: "", image: "", watt: "8W", kelvin: "3000K", size: "56\"", acType: "Wall Type", finishing: "Matte Black", qty: "1", location: "", remark: "" };
+  const blank = { desc: "", url: "", symbol: "", image: "", watt: "10W", kelvin: "4000K", size: "48\"", acType: "Wall Type", finishing: "Matte Black", qty: "1", location: "", remark: "" };
   listingState[cat].push(blank);
-  if (!silent) renderListingTable(cat);
-  else renderListingTable(cat);
+  renderListingTable(cat);
 }
 
 function duplicateListingRow(cat, idx) {
@@ -1446,17 +1554,17 @@ function renderListingTable(cat) {
 
   tbody.innerHTML = rows.map((r, i) => {
     const presetSelect = `<select class="cell-select" style="margin-bottom:4px;" onchange="if(this.value && this.value!=='Custom / Other...'){ listingState['${cat}'][${i}].desc=this.value; renderListingTable('${cat}'); }">
-      <option value="">-- 快速选择预设款 --</option>
+      <option value="">-- Select Preset --</option>
       ${presetList.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}
     </select>`;
 
     const descBox = `${presetSelect}
-      <textarea class="cell-textarea" placeholder="型号与规格描述..." oninput="listingState['${cat}'][${i}].desc=this.value; this.nextElementSibling.textContent=this.value;">${esc(r.desc)}</textarea>
+      <textarea class="cell-textarea" placeholder="Item description & specs..." oninput="listingState['${cat}'][${i}].desc=this.value; this.nextElementSibling.textContent=this.value;">${esc(r.desc)}</textarea>
       <div class="print-only-text">${esc(r.desc)}</div>`;
 
     const descWithUrlBox = `${presetSelect}
-      <textarea class="cell-textarea" placeholder="品牌型号描述..." oninput="listingState['${cat}'][${i}].desc=this.value; updatePrintDescUrl('${cat}', ${i})">${esc(r.desc)}</textarea>
-      <input type="text" class="cell-input" style="margin-top:4px; font-size:10.5px;" placeholder="Website Link (官网链接)..." value="${esc(r.url)}" oninput="listingState['${cat}'][${i}].url=this.value; updatePrintDescUrl('${cat}', ${i})">
+      <textarea class="cell-textarea" placeholder="Brand & model description..." oninput="listingState['${cat}'][${i}].desc=this.value; updatePrintDescUrl('${cat}', ${i})">${esc(r.desc)}</textarea>
+      <input type="text" class="cell-input" style="margin-top:4px; font-size:10.5px;" placeholder="Website Link (URL)..." value="${esc(r.url)}" oninput="listingState['${cat}'][${i}].url=this.value; updatePrintDescUrl('${cat}', ${i})">
       <div class="print-only-text" id="pdesc-${cat}-${i}">${esc(r.desc)}${r.url ? "\nLink: " + esc(r.url) : ""}</div>`;
 
     const symCell = `<div class="img-slot symbol" onclick="pickCellImage('${cat}', ${i}, 'symbol')" title="Upload Symbol PNG/JPEG">
@@ -1468,17 +1576,17 @@ function renderListingTable(cat) {
     </div>`;
 
     const qtyCell = `<input type="text" class="cell-input" style="text-align:center;" value="${esc(r.qty)}" oninput="listingState['${cat}'][${i}].qty=this.value; this.nextElementSibling.textContent=this.value;">
-      <div class="print-only-text" style="text-align:center;">${esc(r.qty)}</div>`;
+      <div class="print-only-text" style="text-align:center; font-weight:700;">${esc(r.qty)}</div>`;
 
     const locCell = `<textarea class="cell-textarea" placeholder="e.g. Living Hall x2, Master Bath x1" oninput="listingState['${cat}'][${i}].location=this.value; this.nextElementSibling.textContent=this.value;">${esc(r.location)}</textarea>
       <div class="print-only-text">${esc(r.location)}</div>`;
 
-    const remCell = `<textarea class="cell-textarea" placeholder="备注..." oninput="listingState['${cat}'][${i}].remark=this.value; this.nextElementSibling.textContent=this.value;">${esc(r.remark)}</textarea>
+    const remCell = `<textarea class="cell-textarea" placeholder="Spec / Remark..." oninput="listingState['${cat}'][${i}].remark=this.value; this.nextElementSibling.textContent=this.value;">${esc(r.remark)}</textarea>
       <div class="print-only-text">${esc(r.remark)}</div>`;
 
     const actCell = `<td class="col-act" style="text-align:center;">
-      <button class="btn btn-sm" style="padding:2px 5px;" onclick="duplicateListingRow('${cat}', ${i})" title="复制行">⧉</button>
-      <button class="btn btn-sm btn-danger" style="padding:2px 5px; margin-top:3px;" onclick="removeListingRow('${cat}', ${i})" title="删除行">×</button>
+      <button class="btn btn-sm" style="padding:2px 5px;" onclick="duplicateListingRow('${cat}', ${i})" title="Duplicate Row">⧉</button>
+      <button class="btn btn-sm btn-danger" style="padding:2px 5px; margin-top:3px;" onclick="removeListingRow('${cat}', ${i})" title="Remove Row">×</button>
     </td>`;
 
     if (cat === "Lighting") {
@@ -1494,13 +1602,13 @@ function renderListingTable(cat) {
           <select class="cell-select" onchange="listingState.Lighting[${i}].watt=this.value; this.nextElementSibling.textContent=this.value;">
             ${watts.map(w => `<option value="${w}" ${r.watt===w?'selected':''}>${w}</option>`).join("")}
           </select>
-          <div class="print-only-text">${esc(r.watt)}</div>
+          <div class="print-only-text" style="text-align:center;">${esc(r.watt)}</div>
         </td>
         <td class="${kClass}">
           <select class="cell-select ${kClass}" onchange="listingState.Lighting[${i}].kelvin=this.value; renderListingTable('Lighting');">
             ${kelvins.map(k => `<option value="${k}" ${r.kelvin===k?'selected':''}>${k}</option>`).join("")}
           </select>
-          <div class="print-only-text" style="text-align:center;">${esc(r.kelvin)}</div>
+          <div class="print-only-text" style="text-align:center; font-weight:700;">${esc(r.kelvin)}</div>
         </td>
         <td>${qtyCell}</td>
         <td>${locCell}</td>
@@ -1520,7 +1628,7 @@ function renderListingTable(cat) {
           <select class="cell-select" onchange="listingState.Fan[${i}].size=this.value; this.nextElementSibling.textContent=this.value;">
             ${sizes.map(s => `<option value="${s}" ${r.size===s?'selected':''}>${s}</option>`).join("")}
           </select>
-          <div class="print-only-text">${esc(r.size)}</div>
+          <div class="print-only-text" style="text-align:center;">${esc(r.size)}</div>
         </td>
         <td>${qtyCell}</td>
         <td>${locCell}</td>
@@ -1554,7 +1662,7 @@ function renderListingTable(cat) {
         <td>${descWithUrlBox}</td>
         <td>${imgCell}</td>
         <td>
-          <input type="text" class="cell-input" placeholder="e.g. 13A / 15A / 2800W" value="${esc(r.watt)}" oninput="listingState.Electric[${i}].watt=this.value; this.nextElementSibling.textContent=this.value;">
+          <input type="text" class="cell-input" placeholder="e.g. 13A / 20A / 2800W" value="${esc(r.watt)}" oninput="listingState.Electric[${i}].watt=this.value; this.nextElementSibling.textContent=this.value;">
           <div class="print-only-text">${esc(r.watt)}</div>
         </td>
         <td>${qtyCell}</td>
@@ -1657,7 +1765,6 @@ function exportSingleListing(cat) {
     document.getElementById("sec-" + c).classList.toggle("hide-in-print", c !== cat);
   });
   window.print();
-  // Restore checkboxes
   document.querySelectorAll(".sec-chk").forEach(cb => {
     document.getElementById("sec-" + cb.value).classList.toggle("hide-in-print", !cb.checked);
   });
@@ -1678,12 +1785,12 @@ async function saveCurrentListing() {
     });
     if (res.ok) {
       SESSION.history = res.history || [];
-      alert("✅ 已成功存档至云端历史库 (" + projName + " - " + ver + ")");
+      alert("Saved revision successfully: " + projName + " (" + ver + ")");
     } else {
-      alert("存档失败: " + res.error);
+      alert("Save failed: " + res.error);
     }
   } catch (e) {
-    alert("网络错误，无法保存。");
+    alert("Network error while saving.");
   }
 }
 
@@ -1697,13 +1804,13 @@ function renderCatalogueList(sheetCat) {
   const body = document.getElementById("catalogueListBody");
   const items = SESSION.catalogue[sheetCat] || [];
   if (!items.length) {
-    body.innerHTML = `<div style="padding:16px; color:var(--muted);">该分类母库暂无产品数据，请在 Google Sheet 的 <strong>${sheetCat}</strong> 分页添加。</div>`;
+    body.innerHTML = `<div style="padding:16px; color:var(--muted);">No items in <strong>${sheetCat}</strong> master sheet yet.</div>`;
     return;
   }
   const targetMap = { Lighting: "Lighting", Fan: "Fan", Aircond: "Aircond", Electric_Appliance: "Electric", Sanitary: "Sanitary" };
   const targetCat = targetMap[sheetCat];
 
-  body.innerHTML = items.map((item, idx) => {
+  body.innerHTML = items.map(item => {
     const desc = item.Item_Description || item.Capacity_Description || "";
     const extra = item.Default_Watt || item.Default_Size || item.Type || item.Power_Spec || item.Finishing_Color || "";
     return `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px; border-bottom:1px solid var(--line);">
@@ -1714,7 +1821,7 @@ function renderCatalogueList(sheetCat) {
           <div style="font-size:11px; color:var(--muted);">${esc(extra)} ${item.Spec_Remark || item.Remark || ""}</div>
         </div>
       </div>
-      <button class="btn btn-brand btn-sm" onclick='pickFromMaster(${JSON.stringify(targetCat)}, ${JSON.stringify(item)})'>+ 加入清单</button>
+      <button class="btn btn-primary btn-sm" onclick='pickFromMaster(${JSON.stringify(targetCat)}, ${JSON.stringify(item)})'>+ Add</button>
     </div>`;
   }).join("");
 }
@@ -1725,9 +1832,9 @@ function pickFromMaster(targetCat, item) {
     url: item.Public_Spec_URL || "",
     symbol: item.Symbol_URL || "",
     image: item.Image_URL || "",
-    watt: item.Default_Watt || item.Power_Spec || "8W",
-    kelvin: item.Default_Kelvin || "3000K",
-    size: item.Default_Size || "56\"",
+    watt: item.Default_Watt || item.Power_Spec || "10W",
+    kelvin: item.Default_Kelvin || "4000K",
+    size: item.Default_Size || "48\"",
     acType: item.Type || "Wall Type",
     finishing: item.Finishing_Color || "Matte Black",
     qty: "1",
@@ -1743,16 +1850,16 @@ function openHistoryModal() {
   const body = document.getElementById("historyListBody");
   const list = (SESSION.history || []).filter(h => h.docType === "Listing");
   if (!list.length) {
-    body.innerHTML = `<div style="padding:14px; color:var(--muted);">暂无已存档的选品版本记录。</div>`;
+    body.innerHTML = `<div style="padding:14px; color:var(--muted);">No saved revisions found.</div>`;
     return;
   }
   body.innerHTML = list.map((h, i) => `
     <div style="display:flex; justify-content:space-between; align-items:center; padding:9px; border-bottom:1px solid var(--line);">
       <div>
-        <strong>${esc(h.projectName)}</strong> — <span style="color:var(--brand-green); font-weight:700;">${esc(h.version)}</span>
+        <strong>${esc(h.projectName)}</strong> — <span style="font-weight:700;">${esc(h.version)}</span>
         <div style="font-size:11px; color:var(--muted);">By ${esc(h.createdBy)} • ${esc(h.timestamp)}</div>
       </div>
-      <button class="btn btn-sm btn-primary" onclick="loadHistoryRevision(${i})">载入编辑</button>
+      <button class="btn btn-sm btn-primary" onclick="loadHistoryRevision(${i})">Load Revision</button>
     </div>
   `).join("");
 }
@@ -1770,7 +1877,7 @@ function loadHistoryRevision(filteredIdx) {
     ["Lighting", "Fan", "Aircond", "Electric", "Sanitary"].forEach(c => renderListingTable(c));
     closeModal("historyModal");
   } catch (e) {
-    alert("载入数据格式异常。");
+    alert("Invalid revision format.");
   }
 }
 
@@ -1782,7 +1889,7 @@ async function submitLockedMom() {
   const bodyText = document.getElementById("momBodyInput").value.trim();
 
   if (!bodyText) {
-    alert("请输入会议记录内容。");
+    alert("Please enter MOM content.");
     return;
   }
   const payloadObj = { title, attendees, body: bodyText };
@@ -1802,12 +1909,12 @@ async function submitLockedMom() {
       document.getElementById("momAttendeesInput").value = "";
       document.getElementById("momBodyInput").value = "";
       renderMomHistory();
-      alert("🔒 MOM 已提交并永久锁定留底！");
+      alert("MOM record submitted and permanently locked.");
     } else {
-      alert("提交失败: " + res.error);
+      alert("Submission failed: " + res.error);
     }
   } catch (e) {
-    alert("网络错误，提交失败。");
+    alert("Network error while submitting MOM.");
   }
 }
 
@@ -1816,7 +1923,7 @@ function renderMomHistory() {
   const container = document.getElementById("momHistoryList");
   const moms = (SESSION.history || []).filter(h => h.docType === "MOM" && h.projectName.toLowerCase() === projName);
   if (!moms.length) {
-    container.innerHTML = `<div style="color:var(--muted); font-size:12px;">当前项目暂无已锁定的 MOM 记录。</div>`;
+    container.innerHTML = `<div style="color:var(--muted); font-size:12px;">No locked MOM records for this project yet.</div>`;
     return;
   }
   container.innerHTML = moms.map(m => {
@@ -1869,7 +1976,7 @@ function loadTrackingForCurrentProject() {
 }
 
 function applyStandard28Template() {
-  if (trackingTasks.length > 0 && !confirm("当前项目已有进度行，确定重新套用 28 项标准工期模板吗？")) return;
+  if (trackingTasks.length > 0 && !confirm("Replace existing stages with the 28 standard renovation stages?")) return;
   const monthVal = document.getElementById("calMonthInput").value || "2026-07";
   trackingTasks = STANDARD_28_STAGES.map((st, idx) => {
     const matchedSub = (SESSION.subcons || []).find(s => s.stage === st.name);
@@ -1953,7 +2060,6 @@ function renderTrackingTable() {
   const isClient = trackingViewMode === "client";
   document.getElementById("trackingPrintArea").classList.toggle("client-view-active", isClient);
 
-  // Build Header with Sunday highlights
   let dayHeaders = "";
   const sunDays = {};
   for (let d = 1; d <= daysInMonth; d++) {
@@ -1970,16 +2076,16 @@ function renderTrackingTable() {
       <th rowspan="2" style="width:190px; text-align:left; padding-left:6px;">Scope of Work &amp; Milestone</th>
       <th rowspan="2" class="internal-only" style="width:125px;">PIC / Sub-con</th>
       <th rowspan="2" style="width:74px;">Progress</th>
-      <th rowspan="2" class="no-print" style="width:68px;">打勾验收</th>
-      <th rowspan="2" class="no-print" style="width:66px;">Issue 留底</th>
-      <th colspan="${daysInMonth}" style="background:var(--brand-green); color:var(--brand-gold); letter-spacing:0.6px;">${monthTitle} (点击色块或日期格调整排期)</th>
+      <th rowspan="2" class="no-print" style="width:68px;">Checklist</th>
+      <th rowspan="2" class="no-print" style="width:66px;">Issue Log</th>
+      <th colspan="${daysInMonth}" style="background:#111827; color:var(--gold); letter-spacing:0.6px;">${monthTitle} (Click Bar or Cell to Edit Schedule)</th>
     </tr>
     <tr>${dayHeaders}</tr>
   `;
 
   const tbody = document.getElementById("ganttTbody");
   if (!trackingTasks.length) {
-    tbody.innerHTML = `<tr><td colspan="${7 + daysInMonth}" style="padding:24px; text-align:center; color:var(--muted);">当前项目暂无进度排期，请点击上方 <strong>「+ 套用 28 项标准工期模板」</strong> 一键生成。</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${7 + daysInMonth}" style="padding:24px; text-align:center; color:var(--muted);">No stages scheduled yet. Click <strong>+ Load 28 Standard Stages</strong> above to initialize.</td></tr>`;
     document.getElementById("overallStatsText").textContent = "Overall Progress: 0%";
     document.getElementById("metaOverallPct").textContent = "0%";
     return;
@@ -2007,7 +2113,6 @@ function renderTrackingTable() {
       `<option value="${esc(sp)}">${esc(sp)}</option>`
     ).join("");
 
-    // Render 31-day cells
     let dayCells = "";
     for (let d = 1; d <= daysInMonth; d++) {
       const curDateStr = `${monthStr}-${String(d).padStart(2, "0")}`;
@@ -2039,15 +2144,15 @@ function renderTrackingTable() {
       </td>
       <td>
         <select class="cell-select no-print" style="font-size:10.5px; margin-bottom:3px;" onchange="if(this.value){ trackingTasks[${idx}].scope=this.value; renderTrackingTable(); }">
-          <option value="">-- 选择常用 Scope --</option>
+          <option value="">-- Select Scope Preset --</option>
           ${scopePresetOpts}
         </select>
         <input type="text" class="cell-input" style="font-size:11px;" value="${esc(t.scope)}" oninput="trackingTasks[${idx}].scope=this.value; this.nextElementSibling.textContent=this.value;">
         <div class="print-only-text">${esc(t.scope)}</div>
         <div class="internal-only" style="margin-top:3px; display:flex; align-items:center; gap:4px;">
           <select class="cell-select no-print" style="font-size:10px; padding:2px 4px; width:auto;" onchange="trackingTasks[${idx}].milestone=this.value; renderTrackingTable();">
-            <option value="" ${!t.milestone ? 'selected' : ''}>普通节点</option>
-            <option value="★ Progress Claim Milestone" ${t.milestone ? 'selected' : ''}>★ 请款 Milestone</option>
+            <option value="" ${!t.milestone ? 'selected' : ''}>Standard Stage</option>
+            <option value="★ Progress Claim Milestone" ${t.milestone ? 'selected' : ''}>★ Claim Milestone</option>
           </select>
           ${t.milestone ? `<span style="font-size:9.5px; background:#FEF3C7; color:#92400E; padding:1px 5px; border-radius:3px; font-weight:700;">${esc(t.milestone)}</span>` : ""}
         </div>
@@ -2067,7 +2172,7 @@ function renderTrackingTable() {
       </td>
       <td class="no-print" style="text-align:center;">
         <button class="btn btn-sm ${openIssues > 0 ? 'btn-danger' : ''}" onclick="openIssueModal(${idx})">
-          ${openIssues > 0 ? '⚠️ ' + openIssues + ' Open' : '✅ Log'}
+          ${openIssues > 0 ? '⚠️ ' + openIssues + ' Open' : 'Log'}
         </button>
       </td>
       ${dayCells}
@@ -2080,7 +2185,7 @@ function renderTrackingTable() {
 
   const alertBanner = document.getElementById("milestoneAlertBanner");
   if (readyMilestones.length > 0 && !isClient) {
-    document.getElementById("milestoneAlertText").textContent = "★ 请款节点已达成 100%：" + readyMilestones.join(" | ");
+    document.getElementById("milestoneAlertText").textContent = "★ Claim Milestone 100% Completed: " + readyMilestones.join(" | ");
     alertBanner.style.display = "flex";
   } else {
     alertBanner.style.display = "none";
@@ -2113,20 +2218,19 @@ async function saveTrackingToCloud() {
     if (res.ok) {
       SESSION.trackingAll = res.tracking || [];
       loadTrackingForCurrentProject();
-      alert("✅ 进度排期与验收记录已保存至云端！");
+      alert("Project schedule and checklist saved to cloud.");
     } else {
-      alert("保存失败: " + res.error);
+      alert("Save failed: " + res.error);
     }
   } catch (e) {
-    alert("网络错误，保存失败。");
+    alert("Network error while saving.");
   }
 }
 
-/* Checklist Modal */
 function openChecklistModal(idx) {
   activeModalTaskIdx = idx;
   const t = trackingTasks[idx];
-  document.getElementById("chkModalTitle").textContent = "☑ " + t.stageName + " — 验收打勾";
+  document.getElementById("chkModalTitle").textContent = "☑ " + t.stageName + " — Inspection Checklist";
   renderChecklistBody();
   document.getElementById("checklistModal").style.display = "flex";
 }
@@ -2162,11 +2266,10 @@ function addChecklistItem() {
   renderTrackingTable();
 }
 
-/* Issue Log Modal (Append-Only) */
 function openIssueModal(idx) {
   activeModalTaskIdx = idx;
   const t = trackingTasks[idx];
-  document.getElementById("issueModalTitle").textContent = "⚠️ " + t.stageName + " — 问题留底记录";
+  document.getElementById("issueModalTitle").textContent = "⚠️ " + t.stageName + " — Issue & Delay Log";
   renderIssueListBody();
   document.getElementById("issueModal").style.display = "flex";
 }
@@ -2176,19 +2279,19 @@ function renderIssueListBody() {
   const body = document.getElementById("issueListBody");
   const issues = t.issues || [];
   if (!issues.length) {
-    body.innerHTML = `<div style="color:var(--muted); font-size:12px;">当前工序无问题或延期记录。</div>`;
+    body.innerHTML = `<div style="color:var(--muted); font-size:12px;">No issues or delays logged for this stage.</div>`;
     return;
   }
   body.innerHTML = issues.map((is, ii) => `
     <div class="issue-entry ${is.status === 'resolved' ? 'resolved' : ''}">
       <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:4px;">
-        <span>${is.status === 'resolved' ? '✅ RESOLVED' : '⚠️ OPEN ISSUE'} • ${esc(is.createdAt || '')}</span>
+        <span>${is.status === 'resolved' ? 'RESOLVED' : '⚠️ OPEN ISSUE'} • ${esc(is.createdAt || '')}</span>
         <span>By ${esc(is.createdBy || SESSION.username)}</span>
       </div>
       <div style="margin-bottom:6px;">${esc(is.text)}</div>
       ${is.status === 'resolved'
-        ? `<div style="font-size:11px; color:#166534;"><strong>解决方案:</strong> ${esc(is.resolvedNote || '已处理')} (${esc(is.resolvedAt || '')})</div>`
-        : `<button class="btn btn-sm btn-brand" onclick="resolveIssueItem(${ii})">✓ 标记已解决 (保留历史)</button>`
+        ? `<div style="font-size:11px; color:#1F2937;"><strong>Resolution:</strong> ${esc(is.resolvedNote || 'Resolved')} (${esc(is.resolvedAt || '')})</div>`
+        : `<button class="btn btn-sm btn-primary" onclick="resolveIssueItem(${ii})">✓ Mark Resolved (Keep History)</button>`
       }
     </div>
   `).join("");
@@ -2211,7 +2314,7 @@ function appendIssueLog() {
 }
 
 function resolveIssueItem(ii) {
-  const note = prompt("请输入解决方法或恢复施工备注（历史原记录将永久保留）：", "屋主已确认方案，恢复正常施工");
+  const note = prompt("Enter resolution note (original record remains locked):", "Confirmed by client; work resumed.");
   if (note === null) return;
   const nowStr = new Date().toISOString().slice(0, 16).replace("T", " ");
   const item = trackingTasks[activeModalTaskIdx].issues[ii];
@@ -2222,7 +2325,6 @@ function resolveIssueItem(ii) {
   renderTrackingTable();
 }
 
-/* Quick Schedule Modal */
 function openSchedModal(idx, clickedDate) {
   activeModalTaskIdx = idx;
   const t = trackingTasks[idx];
@@ -2244,7 +2346,6 @@ function saveSchedModal() {
   renderTrackingTable();
 }
 
-/* Batch Subcon & Subcon Directory */
 function openBatchSubconModal() {
   const uniqueSubs = [...new Set(trackingTasks.map(t => t.subcon).filter(Boolean))];
   const sel = document.getElementById("batchOldSubcon");
@@ -2268,7 +2369,7 @@ function openSubconDirModal() {
     <div style="display:grid; grid-template-columns:1.3fr 1fr 0.8fr; gap:6px; padding:6px 0; border-bottom:1px solid var(--line); align-items:center;">
       <div style="font-size:11px; font-weight:700;">${esc(s.stage)}</div>
       <input type="text" class="cell-input" value="${esc(s.name)}" oninput="SESSION.subcons[${i}].name=this.value">
-      <input type="text" class="cell-input" value="${esc(s.contact || '')}" placeholder="电话" oninput="SESSION.subcons[${i}].contact=this.value">
+      <input type="text" class="cell-input" value="${esc(s.contact || '')}" placeholder="Contact No." oninput="SESSION.subcons[${i}].contact=this.value">
     </div>
   `).join("");
   document.getElementById("subconDirModal").style.display = "flex";
@@ -2285,12 +2386,12 @@ async function saveSubconDirCloud() {
     if (res.ok) {
       SESSION.subcons = res.subcons || [];
       closeModal("subconDirModal");
-      alert("✅ Sub-con 默认绑定名录已更新并同步云端！");
+      alert("Sub-con directory updated in cloud.");
     } else {
-      alert("保存失败: " + res.error);
+      alert("Save failed: " + res.error);
     }
   } catch (e) {
-    alert("网络错误。");
+    alert("Network error.");
   }
 }
 
