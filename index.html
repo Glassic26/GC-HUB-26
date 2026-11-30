@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#C68B44">
+<meta name="theme-color" content="#E4B876">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link id="faviconIcon" rel="icon" type="image/png">
@@ -43,7 +43,7 @@
   .login-screen {
     position: fixed;
     inset: 0;
-    background: linear-gradient(135deg, #E8C589 0%, #D49E57 52%, #B97E38 100%);
+    background: #F4E0BE;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -56,9 +56,8 @@
     background: #FFFDF9;
     border-radius: 16px;
     padding: 28px 24px;
-    box-shadow: 0 22px 55px rgba(92, 58, 18, 0.28);
-    border: 1px solid #EBD4AD;
-    border-top: 4px solid #C68B44;
+    box-shadow: 0 18px 40px rgba(140, 92, 32, 0.16);
+    border: 1.5px solid #E6C896;
   }
   .login-brand { text-align: center; margin-bottom: 20px; }
   .gc-monogram-lg {
@@ -1349,7 +1348,7 @@ function resetDefaultApiUrl() {
 }
 
 let SESSION = {
-  username: "",
+  username: "Glassic +",
   password: "",
   role: "Admin",
   assignedProjects: [],
@@ -1423,34 +1422,34 @@ const PRESETS = {
 };
 
 const STANDARD_28_STAGES = [
-  { no: 1, name: "01 Design Stage", defaultScope: "Layout, 3D rendering & construction drawing sign-off", subcon: "Glassic Design Team", milestone: "", checks: ["Layout Plan Signed Off", "3D Rendering Approved", "Construction Drawings Issued"] },
-  { no: 2, name: "02 Site Meeting", defaultScope: "Site measurement, M&E point marking & JMB briefing", subcon: "Glassic Site Team", milestone: "", checks: ["Site Measurement Completed", "M&E Point Marking Done", "JMB/MC Application Submitted"] },
-  { no: 3, name: "03 Material Preparation", defaultScope: "Tiles, sanitary wares, lighting & fittings ordering", subcon: "Glassic Procurement", milestone: "", checks: ["Tiles Ordered", "Sanitary Wares Ordered", "Lighting & Fan Stock Ready"] },
-  { no: 4, name: "04 Site Protection Work", defaultScope: "Common corridor, lift lobby & existing floor protection", subcon: "Ah Wah General Works", milestone: "", checks: ["Corridor & Lift Protection", "Existing Floor Protection"] },
-  { no: 5, name: "05 Demolition Work", defaultScope: "Wall & floor tile hacking, debris clearing & disposal", subcon: "Ah Wah Hacking", milestone: "", checks: ["Hacking Lines Verified", "Debris Cleared & Disposed"] },
-  { no: 6, name: "06 Builder Work - Bathroom & Wet Work", defaultScope: "Brickwork, plastering, waterproofing & 48hr ponding test", subcon: "Uncle Tan Wetworks", milestone: "★ Progress Claim", checks: ["Brickwork & Plastering Done", "Waterproofing 2 Coats Applied", "48-Hr Ponding Test Passed"] },
-  { no: 7, name: "07 Windows & Aluminium Door Installation Work", defaultScope: "Aluminium sliding doors, casement windows & shower screen", subcon: "AluTech Ming", milestone: "", checks: ["Frame Level & Alignment", "Silicone Sealing Completed"] },
-  { no: 8, name: "08 Tilling Work", defaultScope: "Floor & wall homogeneous/ceramic tiles laying & grouting", subcon: "Uncle Tan Tiling", milestone: "", checks: ["Hollowness Check Passed", "Tile Grouting Completed", "Floor Gradient Drainage Test"] },
-  { no: 9, name: "09 M&E Work", defaultScope: "Concealed wiring, DB box upgrade, 13A/20A & lighting points", subcon: "Wireman Ah Seng", milestone: "", checks: ["Concealed Conduit & Wiring", "DB Box Circuit Test", "AC & Heater Dedicated Lines"] },
-  { no: 10, name: "10 Internet Cable", defaultScope: "Cat6 network cabling & fiber termination point relocation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Cat6 Continuity Test", "Data Point Location Checked"] },
-  { no: 11, name: "11 CCTV & Alarm System", defaultScope: "CCTV camera cabling, NVR setup & smart door lock prep", subcon: "SecuTech Jason", milestone: "", checks: ["Camera Cabling Done", "Mobile Live View Tested"] },
-  { no: 12, name: "12 Lighting Installation Work", defaultScope: "Downlights, LED strips, track & pendant lights installation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Watt & Color Temp Verified", "Full House Lighting Test"] },
-  { no: 13, name: "13 Ceiling Work", defaultScope: "Plaster ceiling, L-box, LED cove trough & access panel", subcon: "Ceiling Lim", milestone: "", checks: ["Ceiling Framing Level", "Downlight Cut-out Verified", "Access Panel Installed"] },
-  { no: 14, name: "14 Airconditioner Work", defaultScope: "Concealed copper piping, drain pipe & indoor/outdoor units", subcon: "CoolAir Kelvin", milestone: "", checks: ["Insulation & Piping Done", "Drain Pipe Gradient Test", "Indoor/Outdoor Commissioning"] },
-  { no: 15, name: "15 Carpentry Work - Off Site Fabrication", defaultScope: "Workshop fabrication of kitchen, wardrobe & TV cabinets", subcon: "GC Factory Team", milestone: "★ 30% Carpentry Milestone", checks: ["Site Measurement Confirmed", "Board & Hardware Ready", "Workshop Assembly Done"] },
-  { no: 16, name: "16 Carpentry Work - Installation Work", defaultScope: "Site installation of built-in cabinets, doors & hardware", subcon: "GC Carpentry Site", milestone: "", checks: ["Carcass Delivery Check", "Carcass Installation & Leveling", "Doors & Hinges Alignment", "Silicone & Touch-up"] },
-  { no: 17, name: "17 Painting Work - Interior & Exterior", defaultScope: "Full house wall skim coat, primer & 2-coat paint finish", subcon: "Painter Muthu", milestone: "", checks: ["Skim Coat & Sanding", "Sealer Coat Applied", "2-Coat Top Finish Done"] },
-  { no: 18, name: "18 Flooring SPC & Garden Decking", defaultScope: "SPC click flooring, skirting & outdoor timber decking", subcon: "FloorPro Alex", milestone: "", checks: ["Subfloor Level Check", "SPC & Skirting Installed"] },
-  { no: 19, name: "19 Quartz Off-Side Fabrication", defaultScope: "Quartz stone countertop measurement & off-site cutting", subcon: "StoneCraft Lee", milestone: "", checks: ["Final Site Measurement", "Sink & Hob Cut-out Verified"] },
-  { no: 20, name: "20 Quartz Installation Work", defaultScope: "Kitchen & island quartz tabletop installation & sealing", subcon: "StoneCraft Lee", milestone: "", checks: ["Joint Polishing Done", "Backsplash & Sealing"] },
-  { no: 21, name: "21 Auto gate & security door Installation", defaultScope: "Main security door & auto-gate motor installation", subcon: "SecureDoor Wong", milestone: "", checks: ["Door Alignment & Lock Check", "Auto-Gate Motor Tested"] },
-  { no: 22, name: "22 Solar Panel", defaultScope: "Roof solar PV panels, inverter & net metering setup", subcon: "SunPower Team", milestone: "", checks: ["Roof Bracket Waterproofing", "Inverter Commissioning"] },
-  { no: 23, name: "23 Plumbing Work", defaultScope: "WC, basin, taps, rain shower, sink & water heater fixing", subcon: "Plumber Ah Chong", milestone: "", checks: ["Sanitary Fittings Leveled", "Water Pressure & Leak Test"] },
-  { no: 24, name: "24 Curtain Installation Work", defaultScope: "Curtain tracks, pelmet rods, day sheers & night drapes", subcon: "Curtain & Blind May", milestone: "", checks: ["Track Fixing Secure", "Curtains Hung & Steamed"] },
-  { no: 25, name: "25 Loose Furniture Delivery", defaultScope: "Sofa, dining set, bedframes & mattresses placement", subcon: "Glassic Logistics", milestone: "", checks: ["Defect-Free Delivery", "Placed Per Layout Plan"] },
-  { no: 26, name: "26 Landscaping", defaultScope: "Garden turfing, planter boxes & outdoor greenery setup", subcon: "GreenScape Ho", milestone: "", checks: ["Soil & Drainage Prep", "Planting Completed"] },
-  { no: 27, name: "27 Cleaning Work", defaultScope: "Post-renovation chemical wash & detailed interior cleaning", subcon: "CleanPro Team", milestone: "", checks: ["Dust & Adhesive Removal", "Glass & Bathroom Deep Clean"] },
-  { no: 28, name: "28 Touchup Work", defaultScope: "Final defect rectification & key handover to Owner", subcon: "Glassic Site Team", milestone: "★ Final Handover Claim", checks: ["All Defects Rectified", "Joint Client Inspection Signed", "Keys Handed Over"] }
+  { no: 1, name: "Glassic +", defaultScope: "Layout, 3D rendering & construction drawing sign-off", subcon: "Glassic Design Team", milestone: "", checks: ["Layout Plan Signed Off", "3D Rendering Approved", "Construction Drawings Issued"] },
+  { no: 2, name: "Glassic +", defaultScope: "Site measurement, M&E point marking & JMB briefing", subcon: "Glassic Site Team", milestone: "", checks: ["Site Measurement Completed", "M&E Point Marking Done", "JMB/MC Application Submitted"] },
+  { no: 3, name: "Glassic +", defaultScope: "Tiles, sanitary wares, lighting & fittings ordering", subcon: "Glassic Procurement", milestone: "", checks: ["Tiles Ordered", "Sanitary Wares Ordered", "Lighting & Fan Stock Ready"] },
+  { no: 4, name: "Glassic +", defaultScope: "Common corridor, lift lobby & existing floor protection", subcon: "Ah Wah General Works", milestone: "", checks: ["Corridor & Lift Protection", "Existing Floor Protection"] },
+  { no: 5, name: "Glassic +", defaultScope: "Wall & floor tile hacking, debris clearing & disposal", subcon: "Ah Wah Hacking", milestone: "", checks: ["Hacking Lines Verified", "Debris Cleared & Disposed"] },
+  { no: 6, name: "Glassic +", defaultScope: "Brickwork, plastering, waterproofing & 48hr ponding test", subcon: "Uncle Tan Wetworks", milestone: "★ Progress Claim", checks: ["Brickwork & Plastering Done", "Waterproofing 2 Coats Applied", "48-Hr Ponding Test Passed"] },
+  { no: 7, name: "Glassic +", defaultScope: "Aluminium sliding doors, casement windows & shower screen", subcon: "AluTech Ming", milestone: "", checks: ["Frame Level & Alignment", "Silicone Sealing Completed"] },
+  { no: 8, name: "Glassic +", defaultScope: "Floor & wall homogeneous/ceramic tiles laying & grouting", subcon: "Uncle Tan Tiling", milestone: "", checks: ["Hollowness Check Passed", "Tile Grouting Completed", "Floor Gradient Drainage Test"] },
+  { no: 9, name: "Glassic +", defaultScope: "Concealed wiring, DB box upgrade, 13A/20A & lighting points", subcon: "Wireman Ah Seng", milestone: "", checks: ["Concealed Conduit & Wiring", "DB Box Circuit Test", "AC & Heater Dedicated Lines"] },
+  { no: 10, name: "Glassic +", defaultScope: "Cat6 network cabling & fiber termination point relocation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Cat6 Continuity Test", "Data Point Location Checked"] },
+  { no: 11, name: "Glassic +", defaultScope: "CCTV camera cabling, NVR setup & smart door lock prep", subcon: "SecuTech Jason", milestone: "", checks: ["Camera Cabling Done", "Mobile Live View Tested"] },
+  { no: 12, name: "Glassic +", defaultScope: "Downlights, LED strips, track & pendant lights installation", subcon: "Wireman Ah Seng", milestone: "", checks: ["Watt & Color Temp Verified", "Full House Lighting Test"] },
+  { no: 13, name: "Glassic +", defaultScope: "Plaster ceiling, L-box, LED cove trough & access panel", subcon: "Ceiling Lim", milestone: "", checks: ["Ceiling Framing Level", "Downlight Cut-out Verified", "Access Panel Installed"] },
+  { no: 14, name: "Glassic +", defaultScope: "Concealed copper piping, drain pipe & indoor/outdoor units", subcon: "CoolAir Kelvin", milestone: "", checks: ["Insulation & Piping Done", "Drain Pipe Gradient Test", "Indoor/Outdoor Commissioning"] },
+  { no: 15, name: "Glassic +", defaultScope: "Workshop fabrication of kitchen, wardrobe & TV cabinets", subcon: "GC Factory Team", milestone: "★ 30% Carpentry Milestone", checks: ["Site Measurement Confirmed", "Board & Hardware Ready", "Workshop Assembly Done"] },
+  { no: 16, name: "Glassic +", defaultScope: "Site installation of built-in cabinets, doors & hardware", subcon: "GC Carpentry Site", milestone: "", checks: ["Carcass Delivery Check", "Carcass Installation & Leveling", "Doors & Hinges Alignment", "Silicone & Touch-up"] },
+  { no: 17, name: "Glassic +", defaultScope: "Full house wall skim coat, primer & 2-coat paint finish", subcon: "Painter Muthu", milestone: "", checks: ["Skim Coat & Sanding", "Sealer Coat Applied", "2-Coat Top Finish Done"] },
+  { no: 18, name: "Glassic +", defaultScope: "SPC click flooring, skirting & outdoor timber decking", subcon: "FloorPro Alex", milestone: "", checks: ["Subfloor Level Check", "SPC & Skirting Installed"] },
+  { no: 19, name: "Glassic +", defaultScope: "Quartz stone countertop measurement & off-site cutting", subcon: "StoneCraft Lee", milestone: "", checks: ["Final Site Measurement", "Sink & Hob Cut-out Verified"] },
+  { no: 20, name: "Glassic +", defaultScope: "Kitchen & island quartz tabletop installation & sealing", subcon: "StoneCraft Lee", milestone: "", checks: ["Joint Polishing Done", "Backsplash & Sealing"] },
+  { no: 21, name: "Glassic +", defaultScope: "Main security door & auto-gate motor installation", subcon: "SecureDoor Wong", milestone: "", checks: ["Door Alignment & Lock Check", "Auto-Gate Motor Tested"] },
+  { no: 22, name: "Glassic +", defaultScope: "Roof solar PV panels, inverter & net metering setup", subcon: "SunPower Team", milestone: "", checks: ["Roof Bracket Waterproofing", "Inverter Commissioning"] },
+  { no: 23, name: "Glassic +", defaultScope: "WC, basin, taps, rain shower, sink & water heater fixing", subcon: "Plumber Ah Chong", milestone: "", checks: ["Sanitary Fittings Leveled", "Water Pressure & Leak Test"] },
+  { no: 24, name: "Glassic +", defaultScope: "Curtain tracks, pelmet rods, day sheers & night drapes", subcon: "Curtain & Blind May", milestone: "", checks: ["Track Fixing Secure", "Curtains Hung & Steamed"] },
+  { no: 25, name: "Glassic +", defaultScope: "Sofa, dining set, bedframes & mattresses placement", subcon: "Glassic Logistics", milestone: "", checks: ["Defect-Free Delivery", "Placed Per Layout Plan"] },
+  { no: 26, name: "Glassic +", defaultScope: "Garden turfing, planter boxes & outdoor greenery setup", subcon: "GreenScape Ho", milestone: "", checks: ["Soil & Drainage Prep", "Planting Completed"] },
+  { no: 27, name: "Glassic +", defaultScope: "Post-renovation chemical wash & detailed interior cleaning", subcon: "CleanPro Team", milestone: "", checks: ["Dust & Adhesive Removal", "Glass & Bathroom Deep Clean"] },
+  { no: 28, name: "Glassic +", defaultScope: "Final defect rectification & key handover to Owner", subcon: "Glassic Site Team", milestone: "★ Final Handover Claim", checks: ["All Defects Rectified", "Joint Client Inspection Signed", "Keys Handed Over"] }
 ];
 
 const SCOPE_PRESETS = [
@@ -1483,8 +1482,8 @@ let deferredInstallPrompt = null;
       short_name: "Glassic +",
       start_url: window.location.href,
       display: "standalone",
-      background_color: "#D9A760",
-      theme_color: "#C68B44",
+      background_color: "#F4E0BE",
+      theme_color: "#E4B876",
       icons: [
         { src: iconDataUrl192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
         { src: iconDataUrl512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
@@ -1507,7 +1506,7 @@ async function promptInstallApp() {
     deferredInstallPrompt = null;
     return;
   }
-  alert("To install GC Portal as an App:\n\n• Android Chrome / Desktop Chrome: Tap the browser menu (⋮) -> 'Install app' or 'Add to Home screen'.\n• iPhone Safari: Tap the Share button (bottom center) -> 'Add to Home Screen'.");
+  alert("To install Glassic + as an App:\n\n• Android Chrome / Desktop Chrome: Tap the browser menu (⋮) -> 'Install app' or 'Add to Home screen'.\n• iPhone Safari: Tap the Share button (bottom center) -> 'Add to Home Screen'.");
 }
 
 document.getElementById("reportDateInput").value = new Date().toISOString().slice(0, 10);
