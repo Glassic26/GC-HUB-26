@@ -584,7 +584,56 @@
   .signoff-footer { display: none; }
 
   /* Mobile Responsive Cards ONLY ON SCREEN (max-width: 768px) */
+  .mobile-trk-cards { display: none; }
+
   @media screen and (max-width: 768px) {
+    .gantt-wrapper { display: none !important; }
+    .mobile-trk-cards { display: block !important; }
+    .mob-trk-card {
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .mob-trk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mob-trk-no {
+      background: var(--slate);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .mob-trk-row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mob-trk-dates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      background: #F8F7F4;
+      padding: 8px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+    }
+    .mob-trk-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mob-trk-actions .btn { flex: 1; padding: 7px 8px; font-size: 12px; }
     .doc-header { flex-direction: column; }
     .doc-meta { text-align: left; }
     table.spec-table thead { display: none; }
@@ -1123,6 +1172,8 @@
             <tbody id="ganttTbody"></tbody>
           </table>
         </div>
+
+        <div class="mobile-trk-cards" id="mobileTrackingCards"></div>
 
         <div style="font-size:9.5px; color:var(--muted); margin-top:8px;">
           <strong>Notes:</strong> Sunday columns (SUN) are marked as non-working rest days per residential / JMB regulations. Target dates are subject to site readiness &amp; VO approvals.
@@ -2215,6 +2266,8 @@ function renderTrackingTable() {
   const tbody = document.getElementById("ganttTbody");
   if (!trackingTasks.length) {
     tbody.innerHTML = `<tr><td colspan="${7 + daysInMonth}" style="padding:24px; text-align:center; color:var(--muted);">No stages scheduled yet. Click <strong>+ Load 28 Standard Stages</strong> above to initialize.</td></tr>`;
+    const mobContainer = document.getElementById("mobileTrackingCards");
+    if (mobContainer) mobContainer.innerHTML = `<div class="mob-trk-card" style="text-align:center; color:var(--muted);">No stages scheduled yet. Tap <strong>+ Load 28 Standard Stages</strong> above.</div>`;
     document.getElementById("overallStatsText").textContent = "Overall Progress: 0%";
     document.getElementById("metaOverallPct").textContent = "0%";
     return;
@@ -2307,6 +2360,79 @@ function renderTrackingTable() {
       ${dayCells}
     </tr>`;
   }).join("");
+
+  const mobContainer = document.getElementById("mobileTrackingCards");
+  if (mobContainer) {
+    mobContainer.innerHTML = trackingTasks.map((t, idx) => {
+      const pct = calcTaskProgress(t);
+      const doneChk = (t.checklist || []).filter(c => c.done).length;
+      const totalChk = (t.checklist || []).length;
+      const openIssues = (t.issues || []).filter(is => is.status !== "resolved").length;
+      const stageOptions = STANDARD_28_STAGES.map(s =>
+        `<option value="${esc(s.name)}" ${t.stageName === s.name ? 'selected' : ''}>${esc(s.name)}</option>`
+      ).join("");
+      const scopePresetOpts = SCOPE_PRESETS.map(sp =>
+        `<option value="${esc(sp)}">${esc(sp)}</option>`
+      ).join("");
+      const statusLabelMap = {
+        done: "100% Completed",
+        scheduled: "Confirmed Schedule",
+        tbc: "Time TBC",
+        late: "Overdue Alert"
+      };
+      const curStLabel = statusLabelMap[t.status] || "Confirmed Schedule";
+
+      return `<div class="mob-trk-card">
+        <div class="mob-trk-top">
+          <span class="mob-trk-no">#${idx + 1}</span>
+          <span style="font-size:11px; font-weight:700; color:var(--muted);">${esc(curStLabel)}</span>
+          <span style="font-size:12px; font-weight:800; color:var(--ink);">${pct}%</span>
+        </div>
+        <select class="cell-select" style="font-weight:700; padding:6px 8px; font-size:12px;" onchange="onStageDropdownChange(${idx}, this.value)">${stageOptions}</select>
+        <div class="prog-wrap" style="margin-top:8px;">
+          <div class="prog-fill" style="width:${pct}%;"></div>
+          <div class="prog-text">${pct}%</div>
+        </div>
+        <div style="margin-top:8px;">
+          <select class="cell-select" style="font-size:11px; margin-bottom:4px;" onchange="if(this.value){ trackingTasks[${idx}].scope=this.value; renderTrackingTable(); }">
+            <option value="">-- Select Scope Preset --</option>
+            ${scopePresetOpts}
+          </select>
+          <input type="text" class="cell-input" style="font-size:11.5px; padding:6px 8px;" value="${esc(t.scope)}" oninput="trackingTasks[${idx}].scope=this.value;">
+        </div>
+        <div class="mob-trk-row2">
+          <div class="internal-only">
+            <label style="font-size:10px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">PIC / SUB-CON</label>
+            <input type="text" class="cell-input" style="font-size:11.5px; padding:6px 8px;" value="${esc(t.subcon)}" oninput="trackingTasks[${idx}].subcon=this.value;">
+          </div>
+          <div class="internal-only">
+            <label style="font-size:10px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">MILESTONE</label>
+            <select class="cell-select" style="font-size:11px; padding:6px 6px;" onchange="trackingTasks[${idx}].milestone=this.value; renderTrackingTable();">
+              <option value="" ${!t.milestone ? 'selected' : ''}>Standard Stage</option>
+              <option value="★ Progress Claim Milestone" ${t.milestone ? 'selected' : ''}>★ Claim Milestone</option>
+            </select>
+          </div>
+        </div>
+        <div class="mob-trk-dates">
+          <div>
+            <label style="font-size:10px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">START DATE</label>
+            <input type="date" class="cell-input" style="font-size:11px; padding:5px 6px;" value="${esc(t.startDate)}" onchange="trackingTasks[${idx}].startDate=this.value; renderTrackingTable();">
+          </div>
+          <div>
+            <label style="font-size:10px; font-weight:700; color:var(--muted); display:block; margin-bottom:2px;">END DATE</label>
+            <input type="date" class="cell-input" style="font-size:11px; padding:5px 6px;" value="${esc(t.endDate)}" onchange="trackingTasks[${idx}].endDate=this.value; renderTrackingTable();">
+          </div>
+        </div>
+        <div class="mob-trk-actions">
+          <button class="btn btn-sm" onclick="openChecklistModal(${idx})">☑ Checklist ${doneChk}/${totalChk}</button>
+          <button class="btn btn-sm ${openIssues > 0 ? 'btn-danger' : ''}" onclick="openIssueModal(${idx})">
+            ${openIssues > 0 ? '⚠️ ' + openIssues + ' Open' : 'Issue Log'}
+          </button>
+          <button class="btn btn-sm" onclick="openSchedModal(${idx}, '${monthStr}-01')">📅 Status</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
 
   const avgPct = Math.round(totalPct / trackingTasks.length);
   document.getElementById("overallStatsText").textContent = `Overall Progress: ${avgPct}% (${trackingTasks.length} Stages)`;
