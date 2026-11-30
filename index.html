@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1F2937">
+<meta name="theme-color" content="#C68B44">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link id="faviconIcon" rel="icon" type="image/png">
@@ -43,7 +43,7 @@
   .login-screen {
     position: fixed;
     inset: 0;
-    background: linear-gradient(145deg, #111827 0%, #1F2937 100%);
+    background: linear-gradient(135deg, #E8C589 0%, #D49E57 52%, #B97E38 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -53,27 +53,29 @@
   .login-card {
     width: 100%;
     max-width: 390px;
-    background: var(--card);
-    border-radius: 14px;
+    background: #FFFDF9;
+    border-radius: 16px;
     padding: 28px 24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-    border-top: 4px solid var(--slate);
+    box-shadow: 0 22px 55px rgba(92, 58, 18, 0.28);
+    border: 1px solid #EBD4AD;
+    border-top: 4px solid #C68B44;
   }
   .login-brand { text-align: center; margin-bottom: 20px; }
   .gc-monogram-lg {
-    width: 58px;
-    height: 58px;
+    width: 68px;
+    height: 68px;
     margin: 0 auto 10px;
-    border-radius: 12px;
-    background: var(--slate);
-    border: 2px solid var(--gold);
-    color: var(--gold);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #E7C284 0%, #C68B44 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 8px 20px rgba(185, 126, 56, 0.35);
+    color: #FFFFFF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
   }
   .login-brand h1 { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: 0.8px; }
   .login-brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -795,9 +797,9 @@
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="login-brand">
-      <div class="gc-monogram-lg">GC</div>
-      <h1>GC-HUB-26</h1>
-      <p>Glassic Conzept Sdn Bhd — Project Portal</p>
+      <div class="gc-monogram-lg">G+</div>
+      <h1>Glassic +</h1>
+      <p>Glassic Conzept Sdn Bhd — GC-HUB-26</p>
     </div>
     <div class="login-err" id="loginErr"></div>
     <div class="form-group">
@@ -1477,12 +1479,12 @@ let deferredInstallPrompt = null;
     const favEl = document.getElementById("faviconIcon");
     if (favEl) favEl.href = iconDataUrl192;
     const manifestObj = {
-      name: "Glassic Conzept Portal",
-      short_name: "G+ Portal",
+      name: "Glassic +",
+      short_name: "Glassic +",
       start_url: window.location.href,
       display: "standalone",
-      background_color: "#1F2937",
-      theme_color: "#1F2937",
+      background_color: "#D9A760",
+      theme_color: "#C68B44",
       icons: [
         { src: iconDataUrl192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
         { src: iconDataUrl512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
@@ -1574,6 +1576,11 @@ async function doLogin() {
     SESSION.password = p;
     SESSION.role = data.user.role;
     SESSION.assignedProjects = data.user.assignedProjects || [];
+    const uLower = String(SESSION.username || "").trim().toLowerCase();
+    // Primary owner admin01 has full rights; Admin 02-05 has power except delete; FL01-03 has restricted view/work only
+    SESSION.isPrimaryAdmin = (SESSION.role === "Admin" && uLower === "admin01");
+    SESSION.canDelete = (SESSION.role === "Admin" && uLower === "admin01");
+    SESSION.canEditMaster = (SESSION.role === "Admin" && uLower === "admin01");
     SESSION.catalogue = data.catalogue || {};
     SESSION.history = normalizeHistoryList(data.history || data.projects || []);
     SESSION.assets = data.assets || data.refAssets || {};
@@ -1610,9 +1617,13 @@ function initWorkspaceAfterLogin() {
     const projs = SESSION.assignedProjects.length ? SESSION.assignedProjects : ["Unassigned"];
     wrap.innerHTML = `<select id="projectNameInput" onchange="onProjectChanged()">${projs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("")}</select>`;
     document.getElementById("btnSubconDir").style.display = "none";
+    const batchBtn = document.querySelector("button[onclick='openBatchSubconModal()']");
+    if (batchBtn) batchBtn.style.display = "none";
   } else {
     wrap.innerHTML = `<input type="text" id="projectNameInput" value="Alam Jaya Residence" oninput="onProjectChanged()">`;
-    document.getElementById("btnSubconDir").style.display = "inline-flex";
+    document.getElementById("btnSubconDir").style.display = SESSION.canEditMaster ? "inline-flex" : "none";
+    const batchBtn = document.querySelector("button[onclick='openBatchSubconModal()']");
+    if (batchBtn) batchBtn.style.display = "inline-flex";
   }
 
   if (SESSION.assets && SESSION.assets.Company_Logo) {
@@ -1704,6 +1715,10 @@ function duplicateListingRow(cat, idx) {
 }
 
 function removeListingRow(cat, idx) {
+  if (!SESSION.canDelete) {
+    alert("Permission denied: Only primary Admin (admin01) can delete items.");
+    return;
+  }
   listingState[cat].splice(idx, 1);
   if (!listingState[cat].length) addListingRow(cat, true);
   renderListingTable(cat);
@@ -1748,7 +1763,7 @@ function renderListingTable(cat) {
 
     const actCell = `<td class="col-act" style="text-align:center;">
       <button class="btn btn-sm" style="padding:2px 5px;" onclick="duplicateListingRow('${cat}', ${i})" title="Duplicate Row">⧉</button>
-      <button class="btn btn-sm btn-danger" style="padding:2px 5px; margin-top:3px;" onclick="removeListingRow('${cat}', ${i})" title="Remove Row">×</button>
+      ${SESSION.canDelete ? `<button class="btn btn-sm btn-danger" style="padding:2px 5px; margin-top:3px;" onclick="removeListingRow('${cat}', ${i})" title="Remove Row">×</button>` : ""}
     </td>`;
 
     if (cat === "Lighting") {
