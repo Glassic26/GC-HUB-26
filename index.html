@@ -761,6 +761,17 @@
     <button class="btn btn-primary" style="width:100%; padding:11px; font-size:14px;" id="loginBtn" onclick="doLogin()">Sign In</button>
     <div style="margin-top:12px; text-align:center; font-size:11px; color:var(--muted);">
       Authorized Personnel &amp; Assigned Project Access Only
+      <div style="margin-top:6px;">
+        <a href="javascript:void(0)" onclick="toggleApiSettings()" style="color:var(--muted); text-decoration:underline; font-size:11px;">Backend URL Settings</a>
+      </div>
+    </div>
+    <div id="apiSettingsBox" style="display:none; margin-top:10px; padding:10px; background:#F8F7F4; border:1px solid var(--line); border-radius:8px;">
+      <label style="display:block; font-size:10px; font-weight:700; color:var(--ink); margin-bottom:4px; text-transform:uppercase;">Apps Script Web App URL (/exec)</label>
+      <input type="text" id="apiUrlInput" style="width:100%; padding:7px 8px; font-size:11px; border:1px solid #D1D5DB; border-radius:6px; margin-bottom:6px;" placeholder="https://script.google.com/macros/s/.../exec">
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm btn-primary" style="flex:1;" onclick="saveCustomApiUrl()">Save URL</button>
+        <button class="btn btn-sm" style="flex:1;" onclick="resetDefaultApiUrl()">Use Original URL</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1250,7 +1261,37 @@
 </div>
 
 <script>
-const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwcmWL6PQr2cNRBWkiH6rtm4d2my18TSWGAXfze66qfLn8W0ckgxkDE1GOyGW_aM9Wb/exec";
+const ORIGINAL_API_URL = "https://script.google.com/macros/s/AKfycbwmsEMv-Rlh1dbA6zFc3AJoYjrdFsY0Z_l6U6O0yH4y7LywY2-DuXISVI2qP5WJep5h/exec";
+const STORAGE_API_KEY = "GC_HUB_26_API_URL";
+function getApiUrl() {
+  const custom = (localStorage.getItem(STORAGE_API_KEY) || "").trim();
+  return custom || ORIGINAL_API_URL;
+}
+function toggleApiSettings() {
+  const box = document.getElementById("apiSettingsBox");
+  const inp = document.getElementById("apiUrlInput");
+  if (box.style.display === "none") {
+    inp.value = getApiUrl();
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+  }
+}
+function saveCustomApiUrl() {
+  const val = document.getElementById("apiUrlInput").value.trim();
+  if (!val || !val.includes("/exec")) {
+    alert("Please paste a valid Google Apps Script /exec URL.");
+    return;
+  }
+  localStorage.setItem(STORAGE_API_KEY, val);
+  document.getElementById("apiSettingsBox").style.display = "none";
+  alert("Backend URL saved. You can Sign In now.");
+}
+function resetDefaultApiUrl() {
+  localStorage.removeItem(STORAGE_API_KEY);
+  document.getElementById("apiUrlInput").value = ORIGINAL_API_URL;
+  alert("Reset to original working URL.");
+}
 
 let SESSION = {
   username: "",
@@ -1397,7 +1438,7 @@ document.getElementById("reportDateInput").value = new Date().toISOString().slic
 
 async function apiCall(payload, attempt = 1) {
   try {
-    const res = await fetch(DEFAULT_API_URL, {
+    const res = await fetch(getApiUrl(), {
       method: "POST",
       mode: "cors",
       redirect: "follow",
