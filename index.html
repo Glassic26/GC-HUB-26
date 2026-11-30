@@ -40,6 +40,44 @@
   }
 
   /* Login Overlay */
+    /* Mobile Entry Splash: White outer background + centered Golden Circle G+ */
+  .entry-splash {
+    position: fixed;
+    inset: 0;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  .entry-splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .gplus-gold-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #F4DFB0 0%, #DFB365 55%, #C48E3B 100%);
+    box-shadow: 0 12px 32px rgba(196, 142, 59, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    animation: gplusPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes gplusPop {
+    0% { transform: scale(0.84); opacity: 0.2; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
   .login-screen {
     position: fixed;
     inset: 0;
@@ -791,6 +829,13 @@
 </style>
 </head>
 <body>
+
+<!-- MOBILE ENTRY SPLASH (WHITE OUTER + GOLDEN CIRCLE G+) -->
+<div class="entry-splash" id="entrySplash">
+  <div class="gplus-gold-circle">G+</div>
+</div>
+
+
 
 <!-- LOGIN OVERLAY -->
 <div class="login-screen" id="loginScreen">
@@ -2668,6 +2713,19 @@ function closeModal(id) { document.getElementById(id).style.display = "none"; }
 function esc(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+
+(function runEntrySplash() {
+  try {
+    const splash = document.getElementById("entrySplash");
+    if (!splash) return;
+    setTimeout(() => {
+      splash.classList.add("hide");
+      setTimeout(() => {
+        if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 500);
+    }, 1100);
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
