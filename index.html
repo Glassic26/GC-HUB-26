@@ -1395,12 +1395,29 @@ let trackingViewMode = "internal";
 
 document.getElementById("reportDateInput").value = new Date().toISOString().slice(0, 10);
 
-async function apiCall(payload) {
-  const res = await fetch(DEFAULT_API_URL, {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
-  return await res.json();
+async function apiCall(payload, attempt = 1) {
+  try {
+    const res = await fetch(DEFAULT_API_URL, {
+      method: "POST",
+      mode: "cors",
+      redirect: "follow",
+      credentials: "omit",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const rawText = await res.text();
+    try {
+      return JSON.parse(rawText);
+    } catch (parseErr) {
+      throw new Error("Backend returned non-JSON response (HTTP " + res.status + "). Check Apps Script Web App access is set to Anyone.");
+    }
+  } catch (err) {
+    if (attempt < 2) {
+      await new Promise(r => setTimeout(r, 900));
+      return apiCall(payload, attempt + 1);
+    }
+    throw err;
+  }
 }
 
 async function doLogin() {
@@ -1418,15 +1435,26 @@ async function doLogin() {
 
   btn.disabled = true;
   btn.textContent = "Signing in...";
+  let data;
   try {
-    const data = await apiCall({ action: "login", username: u, password: p });
-    if (!data.ok) {
-      errEl.textContent = data.error || "Login failed.";
-      errEl.style.display = "block";
-      btn.disabled = false;
-      btn.textContent = "Sign In";
-      return;
-    }
+    data = await apiCall({ action: "login", username: u, password: p });
+  } catch (e) {
+    errEl.textContent = "Connection error: " + (e && e.message ? e.message : "Unable to reach backend.");
+    errEl.style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "Sign In";
+    return;
+  }
+
+  if (!data || !data.ok) {
+    errEl.textContent = (data && data.error) ? data.error : "Login failed.";
+    errEl.style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "Sign In";
+    return;
+  }
+
+  try {
     SESSION.username = data.user.username;
     SESSION.password = p;
     SESSION.role = data.user.role;
@@ -1438,8 +1466,8 @@ async function doLogin() {
     SESSION.trackingAll = data.tracking || [];
 
     initWorkspaceAfterLogin();
-  } catch (e) {
-    errEl.textContent = "Network error connecting to backend service.";
+  } catch (uiErr) {
+    errEl.textContent = "Workspace load error: " + (uiErr && uiErr.message ? uiErr.message : uiErr);
     errEl.style.display = "block";
     btn.disabled = false;
     btn.textContent = "Sign In";
